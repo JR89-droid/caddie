@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0f0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Caddie">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<title>Caddie</title>
+<style>
+  :root{
+    --bg:#0b0f0c; --surface:#131a14; --surface2:#182118; --line:#243026;
+    --ink:#eef3ea; --muted:#8fa392; --faint:#5c6b5e;
+    --gold:#f0c554; --carry:#6fd08a; --total:#7fb8ff; --bad:#f87171; --good:#34d399;
+    --cyan:#22d3ee;
+    --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:var(--bg)}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+  /* ---------- gate ---------- */
+  #gate{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:26px;transition:opacity .45s ease}
+  #gate.open{opacity:0;pointer-events:none}
+  #gate .logo{width:76px;height:76px;border-radius:20px;overflow:hidden}
+  #gate .logo img{width:100%;height:100%;display:block}
+  #gate h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.3px}
+  #gate .sub{color:var(--muted);font-size:13px;margin-top:-16px}
+  .dots{display:flex;gap:16px;height:16px}
+  .dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--faint);transition:all .15s}
+  .dots i.on{background:var(--gold);border-color:var(--gold)}
+  .dots.err i{border-color:var(--bad);animation:shake .35s}
+  @keyframes shake{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+  .pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px}
+  .pad button{height:64px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+    color:var(--ink);font-size:24px;font-weight:500;cursor:pointer}
+  .pad button:active{background:var(--surface2)}
+  .pad button.ghost{border:none;background:none;font-size:15px;color:var(--muted)}
+  /* ---------- shell ---------- */
+  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    padding:calc(var(--sat) + 12px) 18px 10px;border-bottom:1px solid var(--line);
+    display:flex;align-items:baseline;justify-content:space-between}
+  header h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.2px}
+  header .upd{color:var(--muted);font-size:11px}
+  main{padding:14px 14px calc(var(--sab) + 86px)}
+  .page{display:none}
+  .page.on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+  /* ---------- tab bar ---------- */
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);padding:6px 8px calc(var(--sab) + 6px)}
+  nav button{flex:1;background:none;border:none;color:var(--faint);font-size:10.5px;font-weight:600;
+    letter-spacing:.4px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;cursor:pointer}
+  nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  nav button.on{color:var(--gold)}
+  /* ---------- yardages ---------- */
+  .hero{display:flex;gap:8px;margin-bottom:14px}
+  .hero .stat{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .hero .stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+  .hero .stat span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .group{margin:16px 4px 7px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.9px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:10px}
+  .clubrow{width:100%;display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;
+    padding:13px 15px;background:none;border:none;color:inherit;text-align:left;cursor:pointer;
+    border-bottom:1px solid transparent;font:inherit}
+  .clubrow .nm{font-weight:700;font-size:16.5px}
+  .clubrow .nm small{display:block;font-weight:400;color:var(--muted);font-size:10.5px;margin-top:2px}
+  .num{font-variant-numeric:tabular-nums;text-align:right}
+  .num b{font-size:20px;font-weight:700}
+  .num span{display:block;font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .num.c b{color:var(--carry)} .num.t b{color:var(--total)}
+  .detail{max-height:0;overflow:hidden;transition:max-height .32s ease}
+  .card.open .detail{max-height:560px}
+  .card.open .clubrow{border-bottom-color:var(--line)}
+  .detail-in{padding:12px 15px 14px}
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .chip{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+  .chip b{display:block;font-size:14.5px;font-variant-numeric:tabular-nums}
+  .chip span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .chip b em{font-style:normal;font-size:10px;color:var(--muted);margin-left:2px}
+  .note{margin-top:10px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+  .note b{color:var(--gold);font-weight:600}
+  .bestline{margin-top:10px;font-size:12px;color:var(--muted)}
+  .bestline b{color:var(--ink)}
+  /* gapping chart */
+  .gap-wrap{padding:14px 15px}
+  .gaprow{display:grid;grid-template-columns:38px 1fr 74px;gap:10px;align-items:center;margin:7px 0}
+  .gaprow .lbl{font-size:12px;font-weight:700;color:var(--muted)}
+  .bar{height:14px;border-radius:7px;background:var(--surface2);position:relative;overflow:hidden}
+  .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,#2c7a4b,var(--carry))}
+  .bar em{position:absolute;top:0;bottom:0;border-radius:0 7px 7px 0;background:color-mix(in srgb,var(--total) 38%,transparent)}
+  .gaprow .val{font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+  .gaprow .val b{color:var(--ink);font-size:12.5px}
+  .ladder{padding:4px 15px 14px;display:flex;flex-wrap:wrap;gap:7px}
+  .lstep{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px}
+  .lstep b{color:var(--gold)}
+  /* ---------- swing ---------- */
+  .vhead{display:flex;align-items:center;gap:8px;padding:13px 15px 4px}
+  .vhead .t{font-weight:700;font-size:15.5px}
+  .tag{font-size:9.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+  video{width:100%;display:block;background:#000;max-height:66vh}
+  .vwrap{margin:10px 15px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .read{padding:2px 15px 8px;font-size:13px;line-height:1.55;color:var(--muted)}
+  .read b{color:var(--ink)}
+  .pts{padding:0 15px 12px;display:flex;flex-direction:column;gap:7px}
+  .pt{display:flex;gap:9px;font-size:12.5px;line-height:1.5}
+  .pt i{flex:0 0 auto;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-style:normal;font-size:11px;font-weight:800;margin-top:1px}
+  .pt.plus i{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+  .pt.minus i{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+  .pt span b{color:var(--ink)}
+  .still{margin:4px 15px 14px;border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative}
+  .still img{width:100%;display:block}
+  .still svg{position:absolute;inset:0;width:100%;height:100%}
+  .stillcap{margin:-8px 15px 16px;font-size:11.5px;color:var(--muted);line-height:1.45;padding:0 2px}
+  .stillcap b{color:var(--cyan)}
+  /* ---------- coach ---------- */
+  .tip{padding:15px}
+  .tip .n{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+  .tip .n i{font-style:normal;width:26px;height:26px;flex:0 0 auto;border-radius:50%;background:var(--gold);
+    color:#1a1509;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center}
+  .tip .n b{font-size:15.5px}
+  .tip p{margin:7px 0 0;font-size:13px;line-height:1.55;color:var(--muted)}
+  .tip p b{color:var(--ink)}
+  .tip .why{border-left:2.5px solid var(--gold);padding-left:10px}
+  .tip .drill{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:9px}
+  .tip .drill b{color:var(--gold)}
+  footer{margin:22px 6px 8px;color:var(--faint);font-size:10.5px;text-align:center;line-height:1.6}
+  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--sab) + 92px);
+    background:var(--surface2);border:1px solid var(--line);color:var(--ink);font-size:12.5px;
+    padding:9px 16px;border-radius:999px;opacity:0;transition:all .35s;z-index:50;pointer-events:none}
+  .toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="logo"><img src="assets/icons/icon-192.png" alt=""></div>
+  <h1>Caddie</h1>
+  <div class="sub">Enter passcode</div>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="pad" id="pad">
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+    <button class="ghost"></button><button data-k="0">0</button><button class="ghost" data-k="del">⌫</button>
+  </div>
+</div>
+
+<header>
+  <h1>Caddie</h1>
+  <div class="upd" id="updated"></div>
+</header>
+
+<main>
+  <section class="page on" id="page-yard"></section>
+  <section class="page" id="page-swing"></section>
+  <section class="page" id="page-coach"></section>
+</main>
+
+<nav>
+  <button class="on" data-page="yard">
+    <svg viewBox="0 0 24 24"><path d="M6 20V5m0 0l9 3-9 3"/><path d="M3 20h18"/></svg>Yardages</button>
+  <button data-page="swing">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.5v5l-4 6M12 12.5l4 6M7 9.5l5-1.5 5 1.5"/></svg>Swing</button>
+  <button data-page="coach">
+    <svg viewBox="0 0 24 24"><path d="M4 19c2-6 5-9 8-9s6 3 8 9"/><circle cx="12" cy="6" r="2.5"/><path d="M9 14h6"/></svg>Coach</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ================= passcode gate ================= */
+const CODE = '7272';
+(() => {
+  const gate = document.getElementById('gate');
+  if (localStorage.getItem('caddie_ok') === '1') { gate.classList.add('open'); return; }
+  let buf = '';
+  const dots = document.getElementById('dots');
+  const paint = () => [...dots.children].forEach((d, i) => d.classList.toggle('on', i < buf.length));
+  document.getElementById('pad').addEventListener('click', (e) => {
+    const k = e.target.closest('button')?.dataset.k;
+    if (!k) return;
+    if (k === 'del') { buf = buf.slice(0, -1); paint(); return; }
+    if (buf.length >= 4) return;
+    buf += k; paint();
+    if (buf.length === 4) {
+      if (buf === CODE) { localStorage.setItem('caddie_ok', '1'); setTimeout(() => gate.classList.add('open'), 180); }
+      else { dots.classList.add('err'); setTimeout(() => { dots.classList.remove('err'); buf = ''; paint(); }, 420); }
+    }
+  });
+})();
+
+/* ================= tabs ================= */
+document.querySelector('nav').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'page-' + b.dataset.page));
+  window.scrollTo({ top: 0 });
+});
+
+/* ================= helpers ================= */
+const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content; };
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pathTxt = (p) => p == null ? '—' : (p > 0.5 ? p + '° in-out' : p < -0.5 ? Math.abs(p) + '° out-in' : 'neutral');
+
+/* ================= overlay engine =================
+   Draws data.json overlay elements onto an SVG over each still.
+   Grammar: cyan solid = current geometry · white dashed = reference · pills = labels */
+function drawOverlay(svg, els, W, H) {
+  const NS = 'http://www.w3.org/2000/svg';
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  let defs = `<defs>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+  </defs>`;
+  const C = { cyan: '#22d3ee', white: 'rgba(255,255,255,.85)', bad: '#f87171', good: '#34d399', gold: '#f0c554' };
+  let body = '';
+  const under = (d, w) => `<path d="${d}" stroke="rgba(0,0,0,.5)" stroke-width="${w + 2.4}" fill="none" stroke-linecap="round"/>`;
+  for (const el of els) {
+    const col = C[el.color || 'cyan'] || el.color;
+    if (el.type === 'line' || el.type === 'dashline' || el.type === 'arrow') {
+      const d = `M${el.x1} ${el.y1}L${el.x2} ${el.y2}`;
+      const dash = el.type === 'dashline' ? ' stroke-dasharray="7 7"' : '';
+      const mk = el.type === 'arrow' ? ' marker-end="url(#arr)"' : '';
+      body += under(d, 2.4) + `<path class="anim" d="${d}" stroke="${col}" stroke-width="2.4" fill="none" stroke-linecap="round"${dash}${mk} filter="url(#glow)"/>`;
+    } else if (el.type === 'box') {
+      body += `<rect class="anim" x="${el.x}" y="${el.y}" width="${el.w}" height="${el.h}" rx="9"
+        stroke="${col}" stroke-width="2" fill="${col}" fill-opacity="0.06" filter="url(#glow)"/>`;
+    } else if (el.type === 'circle') {
+      body += `<circle class="anim" cx="${el.x}" cy="${el.y}" r="${el.r}" stroke="${col}" stroke-width="2.2"
+        fill="${col}" fill-opacity="0.05" filter="url(#glow)"/>`;
+    } else if (el.type === 'label') {
+      const wpx = el.text.length * 6.1 + 18;
+      const x = Math.max(4, Math.min(el.x, W - wpx - 4));
+      body += `<g><rect x="${x}" y="${el.y - 12}" width="${wpx}" height="21" rx="10.5" fill="rgba(10,14,11,.78)" stroke="rgba(255,255,255,.14)"/>
+        <text x="${x + wpx / 2}" y="${el.y + 3}" text-anchor="middle" font-size="11" font-weight="700"
+        fill="${el.color ? col : '#fff'}" font-family="-apple-system,system-ui,sans-serif" letter-spacing=".3">${esc(el.text)}</text></g>`;
+    }
+  }
+  svg.innerHTML = defs + body;
+}
+
+/* ================= render ================= */
+fetch('data.json').then(r => r.json()).then(data => {
+  document.getElementById('updated').textContent = 'Data: ' + data.meta.updated;
+
+  /* ---- yardages ---- */
+  const yard = document.getElementById('page-yard');
+  yard.appendChild(h(`<div class="hero">
+    <div class="stat"><b>${data.meta.shots}</b><span>shots logged</span></div>
+    <div class="stat"><b>${data.meta.sessions}</b><span>sessions</span></div>
+    <div class="stat"><b>${data.clubs.filter(c => c.carry).length}</b><span>clubs mapped</span></div>
+  </div>`));
+  const GROUPS = [['woods', 'Driver, Wood & Hybrid'], ['irons', 'Irons'], ['wedges', 'Wedges']];
+  for (const [gid, gname] of GROUPS) {
+    yard.appendChild(h(`<div class="group">${gname}</div>`));
+    for (const c of data.clubs.filter(c => c.group === gid)) {
+      const nodata = c.carry == null;
+      const card = h(`<div class="card">
+        <button class="clubrow">
+          <div class="nm">${esc(c.name)}<small>${esc(c.sub)}</small></div>
+          <div class="num c"><b>${nodata ? '—' : c.carry}</b><span>carry</span></div>
+          <div class="num t"><b>${nodata ? '—' : c.total}</b><span>total</span></div>
+        </button>
+        ${nodata ? `<div class="detail"><div class="detail-in"><div class="note">${esc(c.note)}</div></div></div>` : `
+        <div class="detail"><div class="detail-in">
+          <div class="chips">
+            <div class="chip"><b>${c.stats.ball}<em>mph</em></b><span>Ball speed</span></div>
+            <div class="chip"><b>${c.stats.club}<em>mph</em></b><span>Club speed</span></div>
+            <div class="chip"><b>${c.stats.smash.toFixed(2)}</b><span>Smash</span></div>
+            <div class="chip"><b>${c.stats.launch}<em>°</em></b><span>Launch</span></div>
+            <div class="chip"><b>${c.stats.spin}<em>rpm</em></b><span>Spin</span></div>
+            <div class="chip"><b>${c.stats.height}<em>yd</em></b><span>Peak height</span></div>
+            <div class="chip"><b>${esc(pathTxt(c.stats.path))}</b><span>Club path</span></div>
+            <div class="chip"><b>${c.stats.ftt > 0 ? '+' : ''}${c.stats.ftt}<em>°</em></b><span>Face to target</span></div>
+            <div class="chip"><b>${c.stats.offline > 0 ? 'R' : 'L'}${Math.abs(c.stats.offline)}<em>yd</em></b><span>Avg offline</span></div>
+          </div>
+          ${c.best ? `<div class="bestline">Best strike: <b>${c.best.carry} / ${c.best.total}</b> · ${c.shots} shots over ${c.sess} sessions</div>` : ''}
+          <div class="note">${c.note}</div>
+        </div></div>`}
+      </div>`);
+      card.querySelector('.clubrow').addEventListener('click', function () { this.closest('.card').classList.toggle('open'); });
+      yard.appendChild(card);
+    }
+  }
+  /* gapping chart */
+  yard.appendChild(h(`<div class="group">Gapping — carry ▸ total</div>`));
+  const gp = document.createElement('div'); gp.className = 'card';
+  const inner = document.createElement('div'); inner.className = 'gap-wrap'; gp.appendChild(inner);
+  const withD = data.clubs.filter(c => c.carry != null);
+  const max = Math.max(...withD.map(c => c.total));
+  for (const c of withD) {
+    inner.appendChild(h(`<div class="gaprow"><div class="lbl">${esc(c.short)}</div>
+      <div class="bar"><em style="left:${c.carry / max * 100}%;width:${(c.total - c.carry) / max * 100}%"></em><i style="width:${c.carry / max * 100}%"></i></div>
+      <div class="val"><b>${c.carry}</b> / ${c.total}</div></div>`));
+  }
+  yard.appendChild(gp);
+  /* on-course ladder */
+  yard.appendChild(h(`<div class="group">On the course — "I'm X yards out"</div>`));
+  const lad = document.createElement('div'); lad.className = 'card';
+  const lin = document.createElement('div'); lin.className = 'ladder'; lad.appendChild(lin);
+  for (const s of data.ladder) lin.appendChild(h(`<div class="lstep">${esc(s.range)} → <b>${esc(s.club)}</b></div>`));
+  yard.appendChild(lad);
+  yard.appendChild(h(`<footer>Session-weighted SkyTrak data · carry = flight only, total = with roll.<br>Numbers refresh automatically when new sessions are uploaded.</footer>`));
+
+  /* ---- swing ---- */
+  const sw = document.getElementById('page-swing');
+  for (const s of data.swings) {
+    const card = document.createElement('div'); card.className = 'card';
+    card.appendChild(h(`<div class="vhead"><div class="t">${esc(s.title)}</div><span class="tag">${esc(s.view)}</span></div>
+      <div class="vwrap"><video src="${s.video}" poster="${s.poster}" controls muted playsinline preload="metadata"></video></div>
+      <div class="read"><b>Coach's read.</b> ${s.read}</div>`));
+    const pts = document.createElement('div'); pts.className = 'pts';
+    for (const p of s.good) pts.appendChild(h(`<div class="pt plus"><i>+</i><span>${p}</span></div>`));
+    for (const p of s.work) pts.appendChild(h(`<div class="pt minus"><i>!</i><span>${p}</span></div>`));
+    card.appendChild(pts);
+    for (const st of (s.stills || [])) {
+      const still = h(`<div class="still"><img src="${st.src}" alt=""><svg></svg></div><div class="stillcap">${st.caption}</div>`);
+      drawOverlay(still.querySelector('svg'), st.elements, st.w, st.h);
+      card.appendChild(still);
+    }
+    sw.appendChild(card);
+  }
+  sw.appendChild(h(`<footer>Filmed 29 Mar 2026 · ¼-speed analysis clips.<br>New videos get analyzed and added automatically.</footer>`));
+
+  /* ---- coach ---- */
+  const co = document.getElementById('page-coach');
+  data.tips.forEach((t, i) => {
+    co.appendChild(h(`<div class="card"><div class="tip">
+      <div class="n"><i>${i + 1}</i><b>${esc(t.title)}</b></div>
+      <p class="why"><b>What the data says.</b> ${t.why}</p>
+      <p><b>The fix.</b> ${t.fix}</p>
+      <div class="drill"><p style="margin:0"><b>Drill / on-course cue.</b> ${t.drill}</p></div>
+    </div></div>`));
+  });
+  co.appendChild(h(`<div class="card"><div class="tip"><div class="n"><i>→</i><b>Next uploads</b></div>
+    <p>${data.next}</p></div></div>`));
+  co.appendChild(h(`<footer>Built from your launch-monitor data + video review.<br>Tips update as new sessions come in.</footer>`));
+
+  /* animate overlay lines when they scroll into view */
+  const io = new IntersectionObserver((ents) => ents.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.querySelectorAll('.anim').forEach((p, i) => {
+      const len = p.getTotalLength ? p.getTotalLength() : 300;
+      p.style.strokeDasharray = p.getAttribute('stroke-dasharray') || len;
+      p.style.strokeDashoffset = len;
+      p.style.transition = 'none';
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        p.style.transition = `stroke-dashoffset .8s ${i * 0.18}s ease-out`;
+        p.style.strokeDashoffset = '0';
+      }));
+    });
+    io.unobserve(en.target);
+  }), { threshold: 0.4 });
+  document.querySelectorAll('.still').forEach(el => io.observe(el));
+}).catch(err => {
+  document.getElementById('page-yard').innerHTML =
+    '<div class="card"><div class="tip"><p>Could not load data' + (navigator.onLine ? '' : ' — you appear to be offline before first sync') + '.</p></div></div>';
+});
+
+/* ================= service worker ================= */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        nw && nw.addEventListener('statechange', () => {
+          if (nw.state === 'activated' && navigator.serviceWorker.controller) {
+            const t = document.getElementById('toast');
+            t.textContent = 'Updated to the latest data';
+            t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2600);
+          }
+        });
+      });
+    }).catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

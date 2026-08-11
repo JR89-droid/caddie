@@ -1,0 +1,278 @@
+{
+  "meta": {
+    "updated": "29 Mar 2026",
+    "sessions": 27,
+    "shots": 112
+  },
+  "clubs": [
+    {
+      "id": "driver", "name": "Driver", "short": "DR", "sub": "Kirkland · 11 shots", "group": "woods",
+      "carry": 216, "total": 244, "best": { "carry": 228, "total": 266 }, "shots": 11, "sess": 3,
+      "stats": { "ball": 142, "club": 100, "smash": 1.43, "launch": 12, "spin": 2114, "height": 18, "path": -3.8, "ftt": -0.8, "offline": 7 },
+      "note": "Strong engine — smash 1.43 is genuinely good and your best ball went <b>266</b>. But dispersion runs 95–115yd wide and the path swings up to 5° out-to-in when you overswing. The risk club: save it for wide holes."
+    },
+    {
+      "id": "3w", "name": "3 Wood", "short": "3W", "sub": "Cobra · 14 shots", "group": "woods",
+      "carry": 205, "total": 224, "best": { "carry": 225, "total": 238 }, "shots": 14, "sess": 4,
+      "stats": { "ball": 135, "club": 99, "smash": 1.36, "launch": 12, "spin": 3598, "height": 22, "path": -3, "ftt": -3.1, "offline": -5 },
+      "note": "Only ~11yd shorter than driver with roughly <b>half the miss</b>. Your smart tee club. Face and path both sit slightly left (−3°) — the group misses left, so favour the right half of the fairway."
+    },
+    {
+      "id": "4h", "name": "4 Hybrid", "short": "4H", "sub": "Callaway Elyte · stiff · new", "group": "woods",
+      "carry": null, "total": null, "best": null, "shots": 0, "sess": 0, "stats": null,
+      "note": "New in the bag — no sim data yet. Expect it to slot around 190–200 carry between the 5-iron and 3-wood, launching higher and landing softer than the 4-iron. Upload a session to map it."
+    },
+    {
+      "id": "4i", "name": "4 iron", "short": "4i", "sub": "Kirkland · 10 shots", "group": "irons",
+      "carry": 176, "total": 199, "best": { "carry": 192, "total": 218 }, "shots": 10, "sess": 2,
+      "stats": { "ball": 123, "club": 91, "smash": 1.35, "launch": 12, "spin": 3131, "height": 14, "path": 2, "ftt": 0.5, "offline": -9 },
+      "note": "Carries <b>5yd less than your 5-iron</b> — a strike issue, not speed (low 12° launch, low peak height). But it's straighter than the 5i, so until the 4H beds in this is your control club off tees, not for long carries."
+    },
+    {
+      "id": "5i", "name": "5 iron", "short": "5i", "sub": "Kirkland · 9 shots", "group": "irons",
+      "carry": 181, "total": 205, "best": { "carry": 200, "total": 217 }, "shots": 9, "sess": 2,
+      "stats": { "ball": 122, "club": 90, "smash": 1.37, "launch": 14, "spin": 2535, "height": 17, "path": -4.8, "ftt": -4.7, "offline": -20 },
+      "note": "Your longest iron (best strike <b>200/217</b>) but also the wildest: path and face both ~5° left, average finish <b>20yd left</b> of target. Big carry with a guardrail — aim at the right half and let it work back."
+    },
+    {
+      "id": "6i", "name": "6 iron", "short": "6i", "sub": "Kirkland · 9 shots", "group": "irons",
+      "carry": 170, "total": 186, "best": { "carry": 178, "total": 187 }, "shots": 9, "sess": 2,
+      "stats": { "ball": 113, "club": 86, "smash": 1.33, "launch": 17, "spin": 3471, "height": 20, "path": -0.8, "ftt": -0.2, "offline": -3 },
+      "note": "Near-neutral path and face — quietly one of your straightest clubs. Only a <b>6yd gap</b> to the 7-iron though: treat the 6i as your \"strong 175\" and the 7i as your \"smooth 165\"."
+    },
+    {
+      "id": "7i", "name": "7 iron", "short": "7i", "sub": "Kirkland · 12 shots", "group": "irons",
+      "carry": 164, "total": 178, "best": { "carry": 181, "total": 191 }, "shots": 12, "sess": 2,
+      "stats": { "ball": 110, "club": 87, "smash": 1.27, "launch": 20, "spin": 3710, "height": 24, "path": 1.3, "ftt": 1.8, "offline": 6 },
+      "note": "Your most-hit club and the most neutral pattern in the bag (path +1°, face +2°). <b>When in doubt, this is the swing to copy.</b> Smash 1.27 has room — the hands-ahead work in Coach tip 3 turns this into 170+."
+    },
+    {
+      "id": "8i", "name": "8 iron", "short": "8i", "sub": "Kirkland · 11 shots", "group": "irons",
+      "carry": 144, "total": 156, "best": { "carry": 163, "total": 174 }, "shots": 11, "sess": 2,
+      "stats": { "ball": 102, "club": 80, "smash": 1.27, "launch": 21, "spin": 4073, "height": 21, "path": 0.5, "ftt": -3.9, "offline": -19 },
+      "note": "The one iron with a real <b>left bias</b>: face 4° closed at impact, average finish 19yd left. Aim the right edge of the green until the face quiets down. Note the 24yd gap down to the 9-iron — know it."
+    },
+    {
+      "id": "9i", "name": "9 iron", "short": "9i", "sub": "Kirkland · 10 shots", "group": "irons",
+      "carry": 120, "total": 130, "best": { "carry": 130, "total": 134 }, "shots": 10, "sess": 2,
+      "stats": { "ball": 91, "club": 75, "smash": 1.21, "launch": 23, "spin": 4524, "height": 19, "path": 0.4, "ftt": -1.9, "offline": -7 },
+      "note": "Consistent scoring club — dispersion ~25yd across both sessions, one of your tightest full-swing patterns. Green-light club from 115–130."
+    },
+    {
+      "id": "pw", "name": "PW", "short": "PW", "sub": "Kirkland · 5 shots", "group": "wedges",
+      "carry": 108, "total": 111, "best": { "carry": 118, "total": 120 }, "shots": 5, "sess": 2,
+      "stats": { "ball": 86, "club": 74, "smash": 1.16, "launch": 25, "spin": 7032, "height": 20, "path": -0.4, "ftt": -2.8, "offline": -8 },
+      "note": "Day-2 jumped to 117 carry — the strike is coming good. Healthy 12yd gap up to the 9-iron and 15yd down to the 52°."
+    },
+    {
+      "id": "52", "name": "52°", "short": "52", "sub": "Gap wedge · 6 shots", "group": "wedges",
+      "carry": 93, "total": 95, "best": { "carry": 109, "total": 110 }, "shots": 6, "sess": 2,
+      "stats": { "ball": 77, "club": 73, "smash": 1.06, "launch": 31, "spin": 7457, "height": 21, "path": -0.7, "ftt": -2, "offline": -5 },
+      "note": "Tidy 15yd gaps on either side and a 16×14yd dispersion — reliable. Stock number is 93; the 109 best was a flyer, don't plan on it."
+    },
+    {
+      "id": "56", "name": "56°", "short": "56", "sub": "Sand wedge · 6 shots", "group": "wedges",
+      "carry": 82, "total": 82, "best": { "carry": 93, "total": 92 }, "shots": 6, "sess": 2,
+      "stats": { "ball": 71, "club": 71, "smash": 1.01, "launch": 34, "spin": 6921, "height": 20, "path": -2, "ftt": -1.7, "offline": -3 },
+      "note": "Your <b>tightest club in the bag</b>: 8.6 × 7.1yd dispersion. From 75–85 yards this is money — build par saves around it and take it over the 60° whenever there's room to land."
+    },
+    {
+      "id": "60", "name": "60°", "short": "60", "sub": "Lob wedge · 9 shots", "group": "wedges",
+      "carry": 69, "total": 70, "best": { "carry": 81, "total": 81 }, "shots": 9, "sess": 2,
+      "stats": { "ball": 64, "club": 67, "smash": 0.96, "launch": 34, "spin": 7942, "height": 16, "path": -1.4, "ftt": 6, "offline": 6 },
+      "note": "Face hangs 6° open at impact (it's a lob wedge — some is by design) but dispersion is ~40yd, wide for this loft. Short-sided flops only; otherwise the 56° is the better tool."
+    }
+  ],
+  "ladder": [
+    { "range": "≤ 70", "club": "60°" },
+    { "range": "70–87", "club": "56°" },
+    { "range": "87–100", "club": "52°" },
+    { "range": "100–114", "club": "PW" },
+    { "range": "114–132", "club": "9i" },
+    { "range": "132–154", "club": "8i" },
+    { "range": "154–167", "club": "7i" },
+    { "range": "167–175", "club": "6i" },
+    { "range": "175–190", "club": "5i (aim right-half)" },
+    { "range": "190–205", "club": "4i / 4H" },
+    { "range": "205–225", "club": "3W" },
+    { "range": "Tee · wide holes", "club": "Driver" }
+  ],
+  "swings": [
+    {
+      "id": "v4", "title": "Driver — full swing", "view": "face-on",
+      "video": "assets/video/v4.mp4", "poster": "assets/frames/v4-top.jpg",
+      "read": "Your best swing on film. Full turn, rock-steady head, and the strike frames prove the sequence is real: hips open at contact, lead leg posting, head well behind the ball — proper launch geometry — into a balanced finish you hold. The one thread to pull is the top: the shaft runs past parallel as the lead arm softens, and that cashes out as a slightly early release. Playable off a tee; costly when the same move runs the irons.",
+      "good": [
+        "<b>Head stays behind the ball at impact</b> — ideal upward strike for launch (see still).",
+        "<b>Hips open + lead-leg post at contact</b> — the lower body genuinely leads: tour-order sequencing.",
+        "<b>Full extension through the ball</b>, no chicken wing, into a balanced held finish."
+      ],
+      "work": [
+        "<b>Overswing</b> — clubhead drops below the hands at the top. Every degree past parallel is timing to find on the way down.",
+        "<b>Lead arm softens</b> as the club runs long — width has to be rebuilt mid-downswing.",
+        "<b>Slight early release</b> — clubhead level with the hands at impact. Fine on a tee; the iron version of this move is the flip."
+      ],
+      "stills": [
+        {
+          "src": "assets/frames/v4-top.jpg", "w": 384, "h": 648,
+          "caption": "<b>Top of the driver swing.</b> The clubhead has dipped below the hands (dashed line = parallel). The turn is a strength — it's the extra arm travel that creates the driver's 95–115yd dispersion.",
+          "elements": [
+            { "type": "dashline", "x1": 55, "y1": 128, "x2": 265, "y2": 128, "color": "white" },
+            { "type": "circle", "x": 154, "y": 124, "r": 18 },
+            { "type": "label", "x": 78, "y": 88, "text": "Clubhead below hands — past parallel" }
+          ]
+        },
+        {
+          "src": "assets/frames/v4-impact.jpg", "w": 384, "h": 648,
+          "caption": "<b>Delivery.</b> Head a full frame behind the ball line (dashed) with the hips already open — this is why the driver flies. Keep this picture; just arrive here from a shorter top.",
+          "elements": [
+            { "type": "dashline", "x1": 287, "y1": 200, "x2": 287, "y2": 470, "color": "white" },
+            { "type": "circle", "x": 186, "y": 170, "r": 26, "color": "gold" },
+            { "type": "label", "x": 60, "y": 130, "text": "Head well behind the ball — launch it", "color": "gold" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v1", "title": "Iron — lag in, flip out", "view": "face-on",
+      "video": "assets/video/v1.mp4", "poster": "assets/frames/v1-address.jpg",
+      "read": "Real speed in this swing — the lag deep into the downswing is genuinely good. But it all releases <i>at</i> the ball: the shaft arrives vertical with the hips only part-open, so loft is added and the low point sits behind the strike. That's the high-launch, smash-1.27 pattern the monitor shows on your irons. Move the release past the ball and this swing compresses it properly.",
+      "good": [
+        "<b>Deep lag retained</b> into the downswing — clubhead still above head height with hands at thigh level. Speed is not your constraint.",
+        "<b>Stable head, full coil</b>, wide connected takeaway.",
+        "<b>Textbook exit</b> — full extension, no chicken wing, balanced held finish with complete weight transfer."
+      ],
+      "work": [
+        "<b>Release spent at the ball</b> — shaft vertical at impact, no forward lean (see still): adds loft, drags the low point back.",
+        "<b>Hips stall</b> — only ~25° open at contact, chest still facing the ball; the hands are left to square everything.",
+        "<b>C-posture at setup</b> — rounded back, buried chin — feeds the arm-lift and the long top."
+      ],
+      "stills": [
+        {
+          "src": "assets/frames/v1-address.jpg", "w": 384, "h": 648,
+          "caption": "<b>Setup.</b> The upper back is rounded and the chin is tucked — the classic C-posture. Stand taller with the chest proud and the chin off the chest, and the shoulder turn frees up instantly.",
+          "elements": [
+            { "type": "line", "x1": 143, "y1": 308, "x2": 194, "y2": 224 },
+            { "type": "circle", "x": 202, "y": 213, "r": 27, "color": "white" },
+            { "type": "label", "x": 216, "y": 180, "text": "Chin buried — turn blocked" }
+          ]
+        },
+        {
+          "src": "assets/frames/v1-impact.jpg", "w": 384, "h": 648,
+          "caption": "<b>Impact.</b> The shaft is dead vertical — the grip hasn't beaten the clubhead to the ball line (dashed). Tour irons arrive leaning 6–10° forward. This single frame is your smash factor.",
+          "elements": [
+            { "type": "dashline", "x1": 240, "y1": 280, "x2": 240, "y2": 505, "color": "white" },
+            { "type": "line", "x1": 185, "y1": 324, "x2": 237, "y2": 458 },
+            { "type": "label", "x": 55, "y": 250, "text": "Shaft vertical — no forward lean" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2", "title": "Iron — tempo & the stand-up", "view": "face-on",
+      "video": "assets/video/v2.mp4", "poster": "assets/frames/v2-address.jpg",
+      "read": "Great foundation — athletic setup, centred head, quiet feet — undone by hurry. The backswing takes ~0.4s (tour is ~0.75s), the arms win the race to a short steep top, and the height you gain standing up never comes back: impact arrives ~2 inches taller than address with the clubhead overtaking stacked hands. Slow the first move and half of this fixes itself.",
+      "good": [
+        "<b>Athletic, balanced setup</b> — soft knees, weight centred, arms hanging naturally.",
+        "<b>No sway</b> — head barely moves laterally, eyes stay down through the strike.",
+        "<b>Lead leg posts up</b> and balance through the hitting zone is genuinely good."
+      ],
+      "work": [
+        "<b>Rushed backswing</b> — ~0.4s to the top, about half the tour tempo. The transition inherits the hurry.",
+        "<b>Arms outrace the chest</b> — hands at head height while the torso still faces the camera (see still).",
+        "<b>Stand-up never re-flexed</b> — impact ~2in taller than address, hands stacked over the ball, clubhead flipping past (see still).",
+        "<b>Hips barely open, trail heel flat</b> at contact — arms supply everything."
+      ],
+      "stills": [
+        {
+          "src": "assets/frames/v2-top.jpg", "w": 384, "h": 648,
+          "caption": "<b>The top, 0.4s after takeaway.</b> Hands already at head height but the chest still faces the camera — the arms won the race. Count \"one-and-two\" and let the chest carry the club up.",
+          "elements": [
+            { "type": "line", "x1": 165, "y1": 175, "x2": 124, "y2": 100 },
+            { "type": "label", "x": 140, "y": 68, "text": "Hands high — chest still square" },
+            { "type": "label", "x": 90, "y": 610, "text": "Backswing 0.4s · tour ≈ 0.75s", "color": "gold" }
+          ]
+        },
+        {
+          "src": "assets/frames/v2-impact.jpg", "w": 384, "h": 648,
+          "caption": "<b>A blink before impact.</b> The hands sit directly over the ball line (dashed) while the clubhead races to catch them — zero shaft lean coming. Added loft, wandering low point.",
+          "elements": [
+            { "type": "dashline", "x1": 188, "y1": 330, "x2": 188, "y2": 520, "color": "white" },
+            { "type": "circle", "x": 183, "y": 278, "r": 21 },
+            { "type": "label", "x": 55, "y": 300, "text": "Hands over the ball — flip coming" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3", "title": "Iron — the sway", "view": "face-on",
+      "video": "assets/video/v3.mp4", "poster": "assets/frames/v3-address.jpg",
+      "read": "Lovely setup width and a smooth, unhurried takeaway — but the turn becomes a slide, and the strike frames confirm the price: the club bottoms out behind the ball (you can see the mat plume erupt trail-side) with the head still off the ball and rising, hips stalled, trail heel flat. The finish is genuinely good — the weight does arrive. It just arrives after the ball instead of before it.",
+      "good": [
+        "<b>Balanced shoulder-width setup</b> and a wide one-piece takeaway.",
+        "<b>Smooth tempo</b> — controlled and even off the ball.",
+        "<b>Full, held finish</b> — chest to the target, weight posted on the lead side. The transfer completes; it's just late."
+      ],
+      "work": [
+        "<b>Lateral sway</b> — head drifts ~4in off the ball instead of turning over a stable spine (see still).",
+        "<b>Low point behind the ball — confirmed</b>: mat plume erupts trail-side of the ball line at the strike (see still).",
+        "<b>Head hangs back and rises</b> through impact — the sway never recycles toward the target.",
+        "<b>Trail knee straightens</b> as the hips slide — the coil's brace disappears."
+      ],
+      "stills": [
+        {
+          "src": "assets/frames/v3-back.jpg", "w": 384, "h": 648,
+          "caption": "<b>Mid-backswing.</b> The dashed line marks where the head started at address — it has slid a full head-width to the trail side. Turn in a barrel: pressure into the trail instep, head inside the line.",
+          "elements": [
+            { "type": "dashline", "x1": 185, "y1": 92, "x2": 185, "y2": 255, "color": "white" },
+            { "type": "circle", "x": 142, "y": 138, "r": 28 },
+            { "type": "arrow", "x1": 196, "y1": 210, "x2": 152, "y2": 185 },
+            { "type": "label", "x": 55, "y": 62, "text": "Head sways ~4in off the ball" }
+          ]
+        },
+        {
+          "src": "assets/frames/v3-impact.jpg", "w": 384, "h": 648,
+          "caption": "<b>The strike.</b> The club bottoms out behind the ball line (dashed) — the swaying pivot never got back. Fat one time, thin the next: this is the 79×93yd 7-iron dispersion in one frame.",
+          "elements": [
+            { "type": "dashline", "x1": 183, "y1": 400, "x2": 183, "y2": 560, "color": "white" },
+            { "type": "circle", "x": 148, "y": 480, "r": 21 },
+            { "type": "label", "x": 50, "y": 370, "text": "Low point behind the ball" }
+          ]
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "title": "Shorten the top — turn full, arms stop",
+      "why": "Iron and driver clips show the same signature: the shoulder turn completes, then the arms keep travelling until the shaft is past parallel with the lead arm softening. The monitor agrees — driver dispersion 95–115yd wide, path flipping day-to-day (−5° to +6°), because from up there the strike is a timing exercise.",
+      "fix": "Feel like the hands stop the moment the chest stops turning. It will feel 20% shorter; on video it'll be perfect. Keep the trail knee flexed to the top — it's the natural brake.",
+      "drill": "Hold the finish for 3 seconds on every range ball. On the tee when it matters: grip down half an inch and make your <b>\"3-wood swing\"</b> with the driver — you'll lose 5 yards and gain 30 of fairway."
+    },
+    {
+      "title": "Coil, don't slide",
+      "why": "In the sway clip the head drifts ~4 inches off the ball with the trail leg straightening — and the impact frame shows the bill: the club bottoms out behind the ball with the hips stalled. That's the fat-thin scatter in the numbers (7-iron dispersion 79×93yd despite it being your most neutral club).",
+      "fix": "Set up taller first — chest proud, chin off the chest so the lead shoulder can turn under it. Then turn inside a barrel: trail hip works <i>behind</i> you, pressure on the inside of the trail foot. If pressure rolls to the outside edge, you've swayed.",
+      "drill": "Range: trail foot pulled back an inch, smooth 7-irons, feel the trail hip \"screw into the ground\". Checkpoint: head stays inside a phone-width of where it started."
+    },
+    {
+      "title": "Arrive with the hands ahead — kill the flip",
+      "why": "The impact frames are unanimous: shaft vertical, zero forward lean, hips 15–25° open, trail heel flat. All the lag you store (and it's genuinely deep) is spent at the ball. That's the 1.27 smash on the 7-iron, the ballooning 20° launch, and the 4-iron that won't fly. One position — the biggest scoring unlock you own.",
+      "fix": "Two feels that must happen together: lead wrist stays flexed (knuckles down) through the strike, and the hips keep turning past the ball — a stalled pivot forces the flip no matter what the hands try.",
+      "drill": "<b>Punch shots</b>: 8-iron, ball one back, hands ahead, finish at hip height, ten per session — the strike should feel heavy, the flight a club lower. On the course between clubs? Take the longer club and punch it: it's the same drill with a scorecard."
+    },
+    {
+      "title": "Slow the first move — find 3:1 tempo",
+      "why": "One clip measures a ~0.4s backswing against a tour norm of ~0.75s, arms winning the race to the top and the posture rising en route — and impact arrives ~2in taller than address. Rushed back means rushed down: it's the smash drop (1.28 → 1.18) across your scoring irons on day two.",
+      "fix": "The backswing should take about three times as long as the downswing. You have 100mph of club speed — none of it comes from a fast takeaway.",
+      "drill": "Count <b>\"one — and — two\"</b>: takeaway on \"one\", top on \"and\", strike on \"two\". Groove it with the 7-iron, then carry the count through the bag. First-tee nerves? Count out loud under your breath."
+    },
+    {
+      "title": "Play the numbers you own, not the ones you want",
+      "why": "The data has already picked your plays: the 3-wood is only 11yd shorter than driver with half the miss; the 56° is the tightest club in the bag (8.6×7.1yd); the 5-iron finishes 20yd left on average; the 8-iron carries a 4°-closed face.",
+      "fix": "Tee shots default to 3W unless the hole is wide. Lay up to <b>75–85yd</b> — never to 60 — so the 56° does the scoring. Aim the right-half with the 5i and 8i and let it work back. Between 6i and 7i? Take the 7i and swing smooth: the gap is only 6 yards.",
+      "drill": "Before each hole, pick the club for the <i>second</i> shot first, then choose the tee club that leaves it. Par-5s: the lay-up number is 80, not \"as far as possible\"."
+    }
+  ],
+  "next": "To sharpen this further, upload next: <b>a 4H session</b> (it's unmapped), <b>a wedge-ladder session</b> (half and three-quarter PW/52/56 — builds your partial distances), and <b>a down-the-line video</b> at normal speed (all four clips are face-on; DTL is what shows swing plane and the over-the-top move directly)."
+}
