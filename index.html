@@ -49,7 +49,12 @@
     padding:calc(var(--sat) + 12px) 18px 10px;border-bottom:1px solid var(--line);
     display:flex;align-items:baseline;justify-content:space-between}
   header h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.2px}
+  header .right{display:flex;align-items:center;gap:8px}
   header .upd{color:var(--muted);font-size:11px}
+  #offline{font-size:9.5px;font-weight:700;letter-spacing:.4px;padding:3px 8px;border-radius:999px;
+    border:1px solid var(--line);color:var(--muted);display:none}
+  #offline.sync{display:inline-block;color:var(--gold);border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
+  #offline.ok{display:inline-block;color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
   main{padding:14px 14px calc(var(--sab) + 86px)}
   .page{display:none}
   .page.on{display:block;animation:fade .25s ease}
@@ -160,7 +165,7 @@
 
 <header>
   <h1>Caddie</h1>
-  <div class="upd" id="updated"></div>
+  <div class="right"><span id="offline"></span><span class="upd" id="updated"></span></div>
 </header>
 
 <main>
@@ -318,7 +323,7 @@ fetch('data.json').then(r => r.json()).then(data => {
   const lin = document.createElement('div'); lin.className = 'ladder'; lad.appendChild(lin);
   for (const s of data.ladder) lin.appendChild(h(`<div class="lstep">${esc(s.range)} → <b>${esc(s.club)}</b></div>`));
   yard.appendChild(lad);
-  yard.appendChild(h(`<footer>Session-weighted SkyTrak data · carry = flight only, total = with roll.<br>Numbers refresh automatically when new sessions are uploaded.</footer>`));
+  yard.appendChild(h(`<footer>Session-weighted SkyTrak data · carry = flight only, total = with roll.<br>Numbers refresh automatically when new sessions are uploaded.<br>First time on this phone? Open the app once while online until the green “Offline ✓” appears.</footer>`));
 
   /* ---- swing ---- */
   const sw = document.getElementById('page-swing');
@@ -354,6 +359,31 @@ fetch('data.json').then(r => r.json()).then(data => {
     <p>${data.next}</p></div></div>`));
   co.appendChild(h(`<footer>Built from your launch-monitor data + video review.<br>Tips update as new sessions come in.</footer>`));
 
+  /* offline-readiness indicator: verifies every asset is actually in Cache Storage.
+     On iOS the installed (home-screen) app has its OWN storage container — the user
+     must open it once while online and wait for the green pill before relying on it. */
+  (function watchOffline() {
+    if (!('caches' in window)) return;
+    const el = document.getElementById('offline');
+    const urls = ['index.html', 'data.json',
+      ...data.swings.flatMap(s => [s.video, s.poster, ...(s.stills || []).map(st => st.src)])];
+    let timer = null;
+    const check = async () => {
+      try {
+        const hits = await Promise.all(urls.map(u => caches.match(u, { ignoreSearch: true })));
+        const have = hits.filter(Boolean).length;
+        if (have >= urls.length) {
+          el.className = 'ok'; el.textContent = 'Offline ✓';
+          clearInterval(timer);
+        } else {
+          el.className = 'sync'; el.textContent = 'Syncing ' + have + '/' + urls.length;
+        }
+      } catch (_) {}
+    };
+    timer = setInterval(check, 4000); check();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  })();
+
   /* animate overlay lines when they scroll into view */
   const io = new IntersectionObserver((ents) => ents.forEach(en => {
     if (!en.isIntersecting) return;
@@ -378,18 +408,19 @@ fetch('data.json').then(r => r.json()).then(data => {
 /* ================= service worker ================= */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
+    const hadController = !!navigator.serviceWorker.controller; // false on first install
     navigator.serviceWorker.register('sw.js').then(reg => {
       reg.addEventListener('updatefound', () => {
         const nw = reg.installing;
         nw && nw.addEventListener('statechange', () => {
-          if (nw.state === 'activated' && navigator.serviceWorker.controller) {
+          if (nw.state === 'activated' && hadController) {
             const t = document.getElementById('toast');
             t.textContent = 'Updated to the latest data';
             t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2600);
           }
         });
       });
-    }).catch(() => {});
+    }).catch(e => console.error('SW register failed', e));
   });
 }
 </script>

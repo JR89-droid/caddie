@@ -1,7 +1,13 @@
 # Caddie — personal yardage book & swing lab
 
 Offline-capable PWA. Live on GitHub Pages; installed to iPhone via Safari → Share → **Add to Home Screen**.
-Works fully offline after first open (stats, tips, videos). When online, it silently picks up any updates pushed here.
+Works fully offline (stats, tips, videos). When online, it silently picks up any updates pushed here.
+
+**iOS install rule** (storage containers are isolated per iOS 16.4+): after adding to the Home Screen,
+open the app **from the Home Screen icon once while online** and wait for the green **Offline ✓** pill
+in the header — that confirms every video/still is cached inside the installed app's own container.
+Caching done in the Safari tab does NOT carry over, and Safari-tab-only storage gets purged after
+7 days of disuse; the installed app is exempt.
 
 ## How it's built
 - `index.html` — the whole app (no build step, no dependencies)

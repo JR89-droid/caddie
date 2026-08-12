@@ -44,7 +44,7 @@
       "id": "7i", "name": "7 iron", "short": "7i", "sub": "Kirkland · 12 shots", "group": "irons",
       "carry": 164, "total": 178, "best": { "carry": 181, "total": 191 }, "shots": 12, "sess": 2,
       "stats": { "ball": 110, "club": 87, "smash": 1.27, "launch": 20, "spin": 3710, "height": 24, "path": 1.3, "ftt": 1.8, "offline": 6 },
-      "note": "Your most-hit club and the most neutral pattern in the bag (path +1°, face +2°). <b>When in doubt, this is the swing to copy.</b> Smash 1.27 has room — the hands-ahead work in Coach tip 3 turns this into 170+."
+      "note": "Your most-hit iron and the most neutral pattern in the bag (path +1°, face +2°). <b>When in doubt, this is the swing to copy.</b> Smash 1.27 has room — the hands-ahead work in Coach tip 3 turns this into 170+."
     },
     {
       "id": "8i", "name": "8 iron", "short": "8i", "sub": "Kirkland · 11 shots", "group": "irons",
@@ -68,7 +68,7 @@
       "id": "52", "name": "52°", "short": "52", "sub": "Gap wedge · 6 shots", "group": "wedges",
       "carry": 93, "total": 95, "best": { "carry": 109, "total": 110 }, "shots": 6, "sess": 2,
       "stats": { "ball": 77, "club": 73, "smash": 1.06, "launch": 31, "spin": 7457, "height": 21, "path": -0.7, "ftt": -2, "offline": -5 },
-      "note": "Tidy 15yd gaps on either side and a 16×14yd dispersion — reliable. Stock number is 93; the 109 best was a flyer, don't plan on it."
+      "note": "15yd gap up to the PW, 11yd down to the 56° — tidy. 16×14yd dispersion is reliable. Stock number is 93; the 109 best was a flyer, don't plan on it."
     },
     {
       "id": "56", "name": "56°", "short": "56", "sub": "Sand wedge · 6 shots", "group": "wedges",
@@ -80,7 +80,7 @@
       "id": "60", "name": "60°", "short": "60", "sub": "Lob wedge · 9 shots", "group": "wedges",
       "carry": 69, "total": 70, "best": { "carry": 81, "total": 81 }, "shots": 9, "sess": 2,
       "stats": { "ball": 64, "club": 67, "smash": 0.96, "launch": 34, "spin": 7942, "height": 16, "path": -1.4, "ftt": 6, "offline": 6 },
-      "note": "Face hangs 6° open at impact (it's a lob wedge — some is by design) but dispersion is ~40yd, wide for this loft. Short-sided flops only; otherwise the 56° is the better tool."
+      "note": "Face hangs 6° open at impact (it's a lob wedge — some is by design) but dispersion runs 38–51yd, wide for this loft. Short-sided flops only; otherwise the 56° is the better tool."
     }
   ],
   "ladder": [
@@ -92,8 +92,8 @@
     { "range": "132–154", "club": "8i" },
     { "range": "154–167", "club": "7i" },
     { "range": "167–175", "club": "6i" },
-    { "range": "175–190", "club": "5i (aim right-half)" },
-    { "range": "190–205", "club": "4i / 4H" },
+    { "range": "175–190", "club": "5i · aim right-half" },
+    { "range": "190–205", "club": "4H / smooth 3W" },
     { "range": "205–225", "club": "3W" },
     { "range": "Tee · wide holes", "club": "Driver" }
   ],
@@ -245,7 +245,7 @@
   "tips": [
     {
       "title": "Shorten the top — turn full, arms stop",
-      "why": "Iron and driver clips show the same signature: the shoulder turn completes, then the arms keep travelling until the shaft is past parallel with the lead arm softening. The monitor agrees — driver dispersion 95–115yd wide, path flipping day-to-day (−5° to +6°), because from up there the strike is a timing exercise.",
+      "why": "Iron and driver clips show the same signature: the shoulder turn completes, then the arms keep travelling until the shaft is past parallel with the lead arm softening. The monitor agrees — driver dispersion 95–115yd wide, and your club path flips from one session to the next (−5° out-to-in to +6° in-to-out across the bag), because from up there the strike is a timing exercise.",
       "fix": "Feel like the hands stop the moment the chest stops turning. It will feel 20% shorter; on video it'll be perfect. Keep the trail knee flexed to the top — it's the natural brake.",
       "drill": "Hold the finish for 3 seconds on every range ball. On the tee when it matters: grip down half an inch and make your <b>\"3-wood swing\"</b> with the driver — you'll lose 5 yards and gain 30 of fairway."
     },
