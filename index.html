@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0b0f0c">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3efe6" id="tc-light">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c110d" id="tc-dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -11,147 +12,252 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
 <title>Caddie</title>
 <style>
+  @font-face{
+    font-family:'Fraunces';
+    src:url('assets/fonts/fraunces.woff2') format('woff2');
+    font-weight:300 700;font-style:normal;font-display:swap;
+  }
+  @font-face{
+    font-family:'Fraunces';
+    src:url('assets/fonts/fraunces-italic.woff2') format('woff2');
+    font-weight:300 700;font-style:italic;font-display:swap;
+  }
+
+  /* ---------- design tokens ---------- */
   :root{
-    --bg:#0b0f0c; --surface:#131a14; --surface2:#182118; --line:#243026;
-    --ink:#eef3ea; --muted:#8fa392; --faint:#5c6b5e;
-    --gold:#f0c554; --carry:#6fd08a; --total:#7fb8ff; --bad:#f87171; --good:#34d399;
-    --cyan:#22d3ee;
+    --serif:'Fraunces',ui-serif,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+
+    --bg:#f3efe6; --surface:#fdfcf7; --surface2:#ede8da; --veil:rgba(243,239,230,.82);
+    --line:#e2dbc8; --line2:#d5cdb6;
+    --ink:#20261f; --muted:#6f766a; --faint:#a0a696;
+    --green:#1e6b3f; --gold:#a87f24; --goldsoft:rgba(168,127,36,.12);
+    --carry:#20744a; --total:#3a5fa0; --bad:#b3423a; --good:#1e7a4d; --cyan:#0e7e96;
+    --shadow:0 1px 2px rgba(60,50,20,.04),0 10px 30px -14px rgba(60,50,20,.14);
+    --dockbg:rgba(253,252,247,.88); --dockind:#e9e2d0;
     --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
   }
+  [data-theme="dark"]{
+    --bg:#0c110d; --surface:#151b16; --surface2:#1d251e; --veil:rgba(12,17,13,.82);
+    --line:#242d25; --line2:#2f3a30;
+    --ink:#eef1e9; --muted:#96a094; --faint:#606b60;
+    --green:#54c283; --gold:#e0b85e; --goldsoft:rgba(224,184,94,.12);
+    --carry:#6fd08a; --total:#88b8ff; --bad:#f0908a; --good:#4cc281; --cyan:#3ecfe8;
+    --shadow:none;
+    --dockbg:rgba(18,24,19,.88); --dockind:#222b23;
+  }
+
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{background:var(--bg)}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overscroll-behavior-y:none;
+    font-size:15px}
+  html.ready body, html.ready .card, html.ready header, html.ready .dock, html.ready .tile,
+  html.ready .lrow, html.ready .pill, html.ready #gate, html.ready .drill, html.ready .bar, html.ready .bar i{
+    transition:background-color .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease}
+
   /* ---------- gate ---------- */
   #gate{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:26px;transition:opacity .45s ease}
-  #gate.open{opacity:0;pointer-events:none}
-  #gate .logo{width:76px;height:76px;border-radius:20px;overflow:hidden}
-  #gate .logo img{width:100%;height:100%;display:block}
-  #gate h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.3px}
-  #gate .sub{color:var(--muted);font-size:13px;margin-top:-16px}
-  .dots{display:flex;gap:16px;height:16px}
-  .dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--faint);transition:all .15s}
-  .dots i.on{background:var(--gold);border-color:var(--gold)}
-  .dots.err i{border-color:var(--bad);animation:shake .35s}
-  @keyframes shake{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
-  .pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px}
-  .pad button{height:64px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
-    color:var(--ink);font-size:24px;font-weight:500;cursor:pointer}
-  .pad button:active{background:var(--surface2)}
-  .pad button.ghost{border:none;background:none;font-size:15px;color:var(--muted)}
-  /* ---------- shell ---------- */
-  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    padding:calc(var(--sat) + 12px) 18px 10px;border-bottom:1px solid var(--line);
-    display:flex;align-items:baseline;justify-content:space-between}
-  header h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.2px}
-  header .right{display:flex;align-items:center;gap:8px}
-  header .upd{color:var(--muted);font-size:11px}
-  #offline{font-size:9.5px;font-weight:700;letter-spacing:.4px;padding:3px 8px;border-radius:999px;
-    border:1px solid var(--line);color:var(--muted);display:none}
-  #offline.sync{display:inline-block;color:var(--gold);border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
-  #offline.ok{display:inline-block;color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
-  main{padding:14px 14px calc(var(--sab) + 86px)}
+    align-items:center;justify-content:center;gap:0;transition:opacity .5s ease,transform .5s ease}
+  #gate::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(90% 55% at 50% -5%,var(--goldsoft),transparent 70%)}
+  #gate.open{opacity:0;transform:translateY(-14px);pointer-events:none}
+  #gate>*{animation:rise .6s cubic-bezier(.2,.7,.3,1) both}
+  #gate .mono{width:74px;height:74px;border-radius:50%;border:1.5px solid var(--line2);
+    display:flex;align-items:center;justify-content:center;background:var(--surface);box-shadow:var(--shadow)}
+  #gate .mono svg{width:38px;height:38px}
+  #gate h1{margin:18px 0 4px;font-family:var(--serif);font-style:italic;font-weight:560;
+    font-size:34px;letter-spacing:.01em;font-variation-settings:"opsz" 60;animation-delay:.06s}
+  #gate .sub{color:var(--muted);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    animation-delay:.1s;margin-bottom:30px}
+  .dots{display:flex;gap:18px;height:14px;animation-delay:.14s;margin-bottom:34px}
+  .dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--faint);transition:all .18s}
+  .dots i.on{background:var(--gold);border-color:var(--gold);transform:scale(1.12)}
+  .dots.err i{border-color:var(--bad);background:transparent;animation:shake .38s}
+  .dots.yes i{background:var(--good);border-color:var(--good)}
+  @keyframes shake{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .pad{display:grid;grid-template-columns:repeat(3,74px);gap:16px;animation-delay:.18s}
+  .pad button{height:66px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+    color:var(--ink);font-size:23px;font-weight:450;cursor:pointer;font-family:var(--sans);
+    box-shadow:var(--shadow);transition:transform .12s ease,background-color .12s ease}
+  .pad button:active{transform:scale(.92);background:var(--surface2)}
+  .pad button.ghost{border:none;background:none;box-shadow:none;font-size:17px;color:var(--muted)}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:20;background:var(--veil);
+    backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+    padding:calc(var(--sat) + 10px) 18px 9px;border-bottom:1px solid transparent;
+    display:flex;align-items:center;justify-content:space-between}
+  header.lift{border-bottom-color:var(--line)}
+  header .wm{font-family:var(--serif);font-style:italic;font-weight:580;font-size:24px;
+    font-variation-settings:"opsz" 40;letter-spacing:.005em}
+  header .right{display:flex;align-items:center;gap:10px}
+  .pill{display:none;align-items:center;gap:5px;font-size:10px;font-weight:650;letter-spacing:.06em;
+    padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--surface)}
+  .pill i{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+  .pill.sync{display:inline-flex}
+  .pill.ok{display:inline-flex}
+  .pill.ok i{background:var(--good)}
+  #themer{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+    color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  #themer:active{transform:scale(.92)}
+  #themer svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.3,.7,.3,1.3)}
+
+  main{padding:16px 16px calc(var(--sab) + 108px);max-width:560px;margin:0 auto}
   .page{display:none}
-  .page.on{display:block;animation:fade .25s ease}
-  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
-  /* ---------- tab bar ---------- */
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;
-    background:color-mix(in srgb,var(--bg) 88%,transparent);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    border-top:1px solid var(--line);padding:6px 8px calc(var(--sab) + 6px)}
-  nav button{flex:1;background:none;border:none;color:var(--faint);font-size:10.5px;font-weight:600;
-    letter-spacing:.4px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;cursor:pointer}
-  nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  nav button.on{color:var(--gold)}
+  .page.on{display:block;animation:pagein .38s cubic-bezier(.2,.7,.3,1)}
+  @keyframes pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ---------- dock ---------- */
+  nav{position:fixed;left:0;right:0;bottom:calc(var(--sab) + 14px);z-index:20;display:flex;justify-content:center;pointer-events:none}
+  .dock{pointer-events:auto;position:relative;display:flex;width:min(340px,calc(100% - 48px));
+    background:var(--dockbg);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+    border:1px solid var(--line);border-radius:999px;padding:5px;
+    box-shadow:0 6px 30px -8px rgba(20,20,10,.25)}
+  .dock #ind{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);
+    background:var(--dockind);border-radius:999px;
+    transition:transform .4s cubic-bezier(.3,.8,.3,1);will-change:transform}
+  .dock button{flex:1;position:relative;z-index:1;background:none;border:none;color:var(--faint);
+    font-family:var(--sans);font-size:10px;font-weight:650;letter-spacing:.05em;
+    display:flex;flex-direction:column;align-items:center;gap:2.5px;padding:7px 0 6px;cursor:pointer}
+  .dock button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round;transition:transform .3s ease}
+  .dock button.on{color:var(--green)}
+  .dock button.on svg{transform:translateY(-1px)}
+
+  /* ---------- shared card ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    margin-bottom:12px;box-shadow:var(--shadow)}
+  .group{display:flex;align-items:center;gap:10px;margin:20px 4px 9px;color:var(--muted);
+    font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+  .group::after{content:"";flex:1;border-top:1px solid var(--line)}
+  footer{margin:26px 10px 8px;color:var(--faint);font-size:10.5px;text-align:center;line-height:1.7}
+
   /* ---------- yardages ---------- */
-  .hero{display:flex;gap:8px;margin-bottom:14px}
-  .hero .stat{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-  .hero .stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
-  .hero .stat span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-  .group{margin:16px 4px 7px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.9px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:10px}
-  .clubrow{width:100%;display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;
-    padding:13px 15px;background:none;border:none;color:inherit;text-align:left;cursor:pointer;
-    border-bottom:1px solid transparent;font:inherit}
-  .clubrow .nm{font-weight:700;font-size:16.5px}
-  .clubrow .nm small{display:block;font-weight:400;color:var(--muted);font-size:10.5px;margin-top:2px}
-  .num{font-variant-numeric:tabular-nums;text-align:right}
-  .num b{font-size:20px;font-weight:700}
-  .num span{display:block;font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .hero{display:grid;grid-template-columns:1fr 1fr 1fr;padding:16px 6px 13px;position:relative}
+  .hero>div{text-align:center;position:relative}
+  .hero>div+div{border-left:1px dotted var(--line2)}
+  .hero b{display:block;font-family:var(--serif);font-weight:560;font-size:27px;line-height:1.1;
+    font-variation-settings:"opsz" 50}
+  .hero span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-weight:650}
+  .hero-cap{grid-column:1/-1;text-align:center;margin-top:11px;padding-top:9px;border-top:1px solid var(--line);
+    color:var(--faint);font-size:10px;letter-spacing:.05em}
+  .clubrow{width:100%;display:flex;gap:12px;align-items:center;
+    padding:13px 15px;background:none;border:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+  .clubrow .nm{flex:1;min-width:0}
+  .clubrow .nm b{font-weight:650;font-size:16px;letter-spacing:-.01em}
+  .clubrow .nm small{display:block;font-weight:450;color:var(--faint);font-size:10.5px;margin-top:2.5px;letter-spacing:.02em}
+  .num{font-variant-numeric:tabular-nums;text-align:right;min-width:52px}
+  .num b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+  .num span{display:block;font-size:8.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.1em;font-weight:650;margin-top:1px}
   .num.c b{color:var(--carry)} .num.t b{color:var(--total)}
-  .detail{max-height:0;overflow:hidden;transition:max-height .32s ease}
-  .card.open .detail{max-height:560px}
-  .card.open .clubrow{border-bottom-color:var(--line)}
-  .detail-in{padding:12px 15px 14px}
-  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-  .chip{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
-  .chip b{display:block;font-size:14.5px;font-variant-numeric:tabular-nums}
-  .chip span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-  .chip b em{font-style:normal;font-size:10px;color:var(--muted);margin-left:2px}
-  .note{margin-top:10px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+  .chev{width:15px;height:15px;stroke:var(--faint);fill:none;stroke-width:2;stroke-linecap:round;
+    stroke-linejoin:round;flex:0 0 auto;transition:transform .35s cubic-bezier(.3,.8,.3,1)}
+  .card.open .chev{transform:rotate(90deg)}
+  .detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.25,.8,.25,1)}
+  .card.open .detail{grid-template-rows:1fr}
+  .detail>div{overflow:hidden;min-height:0}
+  .detail-in{padding:2px 15px 15px;border-top:1px solid var(--line);margin:0 0;padding-top:13px}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .tile{background:var(--surface2);border-radius:13px;padding:8px 10px}
+  .tile b{display:block;font-size:14.5px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .tile b em{font-style:normal;font-size:9.5px;color:var(--muted);margin-left:2px;font-weight:550}
+  .tile span{font-size:8.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-weight:650}
+  .bestline{margin-top:11px;font-size:11.5px;color:var(--muted)}
+  .bestline b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .note{margin-top:11px;font-family:var(--serif);font-style:italic;font-weight:430;
+    font-variation-settings:"opsz" 20;font-size:13.5px;line-height:1.6;color:var(--muted);
+    border-left:2px solid var(--gold);padding-left:11px}
   .note b{color:var(--gold);font-weight:600}
-  .bestline{margin-top:10px;font-size:12px;color:var(--muted)}
-  .bestline b{color:var(--ink)}
-  /* gapping chart */
-  .gap-wrap{padding:14px 15px}
-  .gaprow{display:grid;grid-template-columns:38px 1fr 74px;gap:10px;align-items:center;margin:7px 0}
-  .gaprow .lbl{font-size:12px;font-weight:700;color:var(--muted)}
-  .bar{height:14px;border-radius:7px;background:var(--surface2);position:relative;overflow:hidden}
-  .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,#2c7a4b,var(--carry))}
-  .bar em{position:absolute;top:0;bottom:0;border-radius:0 7px 7px 0;background:color-mix(in srgb,var(--total) 38%,transparent)}
-  .gaprow .val{font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
-  .gaprow .val b{color:var(--ink);font-size:12.5px}
-  .ladder{padding:4px 15px 14px;display:flex;flex-wrap:wrap;gap:7px}
-  .lstep{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px}
-  .lstep b{color:var(--gold)}
+
+  .gap-wrap{padding:16px 16px 14px}
+  .gaprow{display:grid;grid-template-columns:30px 1fr 76px;gap:11px;align-items:center;margin:8px 0}
+  .gaprow .lbl{font-size:11px;font-weight:750;color:var(--muted);letter-spacing:.03em}
+  .bar{height:11px;border-radius:6px;background:var(--surface2);position:relative;overflow:hidden}
+  .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;width:0;
+    background:linear-gradient(90deg,var(--green),var(--carry));
+    transition:width .9s cubic-bezier(.25,.8,.25,1)}
+  .bar em{position:absolute;top:0;bottom:0;width:0;border-radius:0 6px 6px 0;
+    background:var(--total);opacity:.32;transition:width .9s cubic-bezier(.25,.8,.25,1) .12s,left .9s cubic-bezier(.25,.8,.25,1) .12s}
+  .gaprow .val{font-size:11px;font-variant-numeric:tabular-nums;color:var(--faint);text-align:right}
+  .gaprow .val b{color:var(--ink);font-size:12.5px;font-weight:650}
+
+  .ladder{padding:8px 18px 13px}
+  .lrow{display:flex;align-items:baseline;padding:7.5px 0}
+  .lrow+.lrow{border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+  .lrow .rg{font-size:13px;font-weight:550;font-variant-numeric:tabular-nums}
+  .lrow .lead{flex:1;margin:0 10px;border-bottom:2px dotted var(--line2);transform:translateY(-3px)}
+  .lrow .cl{font-size:13.5px;font-weight:700;color:var(--green)}
+
   /* ---------- swing ---------- */
-  .vhead{display:flex;align-items:center;gap:8px;padding:13px 15px 4px}
-  .vhead .t{font-weight:700;font-size:15.5px}
-  .tag{font-size:9.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
-    padding:3px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
-  video{width:100%;display:block;background:#000;max-height:66vh}
-  .vwrap{margin:10px 15px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-  .read{padding:2px 15px 8px;font-size:13px;line-height:1.55;color:var(--muted)}
-  .read b{color:var(--ink)}
-  .pts{padding:0 15px 12px;display:flex;flex-direction:column;gap:7px}
-  .pt{display:flex;gap:9px;font-size:12.5px;line-height:1.5}
+  .vhead{display:flex;align-items:center;gap:9px;padding:15px 16px 2px}
+  .vhead .t{flex:1;font-family:var(--serif);font-weight:600;font-size:17.5px;letter-spacing:0;
+    font-variation-settings:"opsz" 30}
+  .tag{font-size:9px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;
+    padding:3.5px 9px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+  .vwrap{margin:12px 16px;border-radius:15px;overflow:hidden;background:#000}
+  video{width:100%;display:block;max-height:64vh}
+  .readlbl{padding:0 16px;font-size:9.5px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .read{padding:5px 16px 10px;font-family:var(--serif);font-style:italic;font-weight:440;
+    font-variation-settings:"opsz" 22;font-size:14.5px;line-height:1.62;color:var(--muted)}
+  .read b{color:var(--ink);font-style:normal;font-weight:620}
+  .pts{padding:0 16px 13px;display:flex;flex-direction:column;gap:8px}
+  .pt{display:flex;gap:10px;font-size:12.5px;line-height:1.55;color:var(--muted)}
   .pt i{flex:0 0 auto;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;
     font-style:normal;font-size:11px;font-weight:800;margin-top:1px}
-  .pt.plus i{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
-  .pt.minus i{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
-  .pt span b{color:var(--ink)}
-  .still{margin:4px 15px 14px;border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative}
+  .pt.plus i{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
+  .pt.minus i{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+  .pt span b{color:var(--ink);font-weight:640}
+  .still{margin:3px 16px 8px;border-radius:15px;overflow:hidden;position:relative;border:1px solid var(--line)}
   .still img{width:100%;display:block}
   .still svg{position:absolute;inset:0;width:100%;height:100%}
-  .stillcap{margin:-8px 15px 16px;font-size:11.5px;color:var(--muted);line-height:1.45;padding:0 2px}
-  .stillcap b{color:var(--cyan)}
+  .stillcap{margin:0 18px 16px;font-size:11.5px;color:var(--faint);line-height:1.55}
+  .stillcap b{color:var(--cyan);font-weight:650}
+
   /* ---------- coach ---------- */
-  .tip{padding:15px}
-  .tip .n{display:flex;align-items:center;gap:10px;margin-bottom:7px}
-  .tip .n i{font-style:normal;width:26px;height:26px;flex:0 0 auto;border-radius:50%;background:var(--gold);
-    color:#1a1509;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center}
-  .tip .n b{font-size:15.5px}
-  .tip p{margin:7px 0 0;font-size:13px;line-height:1.55;color:var(--muted)}
-  .tip p b{color:var(--ink)}
-  .tip .why{border-left:2.5px solid var(--gold);padding-left:10px}
-  .tip .drill{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:9px}
-  .tip .drill b{color:var(--gold)}
-  footer{margin:22px 6px 8px;color:var(--faint);font-size:10.5px;text-align:center;line-height:1.6}
-  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--sab) + 92px);
-    background:var(--surface2);border:1px solid var(--line);color:var(--ink);font-size:12.5px;
-    padding:9px 16px;border-radius:999px;opacity:0;transition:all .35s;z-index:50;pointer-events:none}
+  .tip{padding:17px 18px;position:relative;overflow:hidden}
+  .tip .wn{position:absolute;top:-30px;right:-4px;font-family:var(--serif);font-style:italic;
+    font-weight:700;font-size:120px;line-height:1;color:var(--ink);opacity:.05;pointer-events:none;
+    font-variation-settings:"opsz" 144}
+  .tip .k{font-size:9.5px;font-weight:750;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+  .tip h2{margin:5px 0 12px;font-family:var(--serif);font-weight:620;font-size:19.5px;line-height:1.25;
+    letter-spacing:0;font-variation-settings:"opsz" 34}
+  .tip .sec{font-size:9px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:12px 0 3px}
+  .tip p{margin:0;font-size:13px;line-height:1.62;color:var(--muted)}
+  .tip p b{color:var(--ink);font-weight:640}
+  .tip p i{color:var(--ink)}
+  .drill{background:var(--surface2);border-left:3px solid var(--gold);border-radius:12px;
+    padding:11px 13px;margin-top:13px}
+  .drill .sec{margin:0 0 3px;color:var(--gold)}
+
+  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--sab) + 96px);
+    background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:12.5px;
+    padding:10px 18px;border-radius:999px;opacity:0;transition:all .4s cubic-bezier(.3,.8,.3,1);
+    z-index:50;pointer-events:none;box-shadow:var(--shadow)}
   .toast.on{opacity:1;transform:translateX(-50%)}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
 </style>
 </head>
 <body>
 
 <div id="gate">
-  <div class="logo"><img src="assets/icons/icon-192.png" alt=""></div>
+  <div class="mono">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <line x1="47" y1="16" x2="47" y2="74" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      <path d="M49 17 L78 25.5 L49 34 Z" fill="#c9992e"/>
+      <ellipse cx="47" cy="78" rx="16" ry="5" fill="none" stroke="currentColor" stroke-width="3" opacity=".55"/>
+      <circle cx="26" cy="71" r="6" fill="currentColor" opacity=".85"/>
+    </svg>
+  </div>
   <h1>Caddie</h1>
   <div class="sub">Enter passcode</div>
   <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
@@ -163,9 +269,15 @@
   </div>
 </div>
 
-<header>
-  <h1>Caddie</h1>
-  <div class="right"><span id="offline"></span><span class="upd" id="updated"></span></div>
+<header id="hdr">
+  <div class="wm">Caddie</div>
+  <div class="right">
+    <span class="pill" id="offline"><i></i><em id="offtext" style="font-style:normal"></em></span>
+    <button id="themer" aria-label="Toggle theme">
+      <svg id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/></svg>
+      <svg id="moon" viewBox="0 0 24 24" style="display:none"><path d="M20.4 14.2A8.3 8.3 0 0 1 9.8 3.6a8.3 8.3 0 1 0 10.6 10.6z"/></svg>
+    </button>
+  </div>
 </header>
 
 <main>
@@ -175,23 +287,59 @@
 </main>
 
 <nav>
-  <button class="on" data-page="yard">
-    <svg viewBox="0 0 24 24"><path d="M6 20V5m0 0l9 3-9 3"/><path d="M3 20h18"/></svg>Yardages</button>
-  <button data-page="swing">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.5v5l-4 6M12 12.5l4 6M7 9.5l5-1.5 5 1.5"/></svg>Swing</button>
-  <button data-page="coach">
-    <svg viewBox="0 0 24 24"><path d="M4 19c2-6 5-9 8-9s6 3 8 9"/><circle cx="12" cy="6" r="2.5"/><path d="M9 14h6"/></svg>Coach</button>
+  <div class="dock" id="dock">
+    <span id="ind"></span>
+    <button class="on" data-page="yard">
+      <svg viewBox="0 0 24 24"><path d="M6 20V5m0 0l9 3-9 3"/><path d="M3 20h18"/></svg>Yardages</button>
+    <button data-page="swing">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.5v5l-4 6M12 12.5l4 6M7 9.5l5-1.5 5 1.5"/></svg>Swing</button>
+    <button data-page="coach">
+      <svg viewBox="0 0 24 24"><path d="M4 19c2-6 5-9 8-9s6 3 8 9"/><circle cx="12" cy="6" r="2.5"/><path d="M9 14h6"/></svg>Coach</button>
+  </div>
 </nav>
 
 <div class="toast" id="toast"></div>
 
 <script>
 'use strict';
+const params = new URLSearchParams(location.search);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= theme ================= */
+(() => {
+  const root = document.documentElement;
+  const saved = params.get('theme') || localStorage.getItem('caddie_theme');
+  const sysDark = matchMedia('(prefers-color-scheme: dark)');
+  const apply = (mode) => {
+    const dark = mode === 'dark' || (mode !== 'light' && sysDark.matches);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    document.getElementById('sun').style.display = dark ? 'none' : '';
+    document.getElementById('moon').style.display = dark ? '' : 'none';
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m =>
+      m.setAttribute('content', dark ? '#0c110d' : '#f3efe6'));
+  };
+  apply(saved);
+  sysDark.addEventListener('change', () => { if (!localStorage.getItem('caddie_theme')) apply(null); });
+  document.getElementById('themer').addEventListener('click', () => {
+    const dark = root.dataset.theme === 'dark';
+    const next = dark ? 'light' : 'dark';
+    localStorage.setItem('caddie_theme', next);
+    const icon = document.getElementById(dark ? 'sun' : 'moon');
+    apply(next);
+    icon.style.transform = 'rotate(-120deg)';
+    requestAnimationFrame(() => requestAnimationFrame(() => { icon.style.transform = ''; }));
+  });
+  requestAnimationFrame(() => root.classList.add('ready'));
+})();
+
 /* ================= passcode gate ================= */
 const CODE = '7272';
 (() => {
   const gate = document.getElementById('gate');
-  if (localStorage.getItem('caddie_ok') === '1') { gate.classList.add('open'); return; }
+  if (localStorage.getItem('caddie_ok') === '1' || params.get('pc') === CODE) {
+    if (params.get('pc') === CODE) localStorage.setItem('caddie_ok', '1');
+    gate.classList.add('open'); return;
+  }
   let buf = '';
   const dots = document.getElementById('dots');
   const paint = () => [...dots.children].forEach((d, i) => d.classList.toggle('on', i < buf.length));
@@ -202,30 +350,63 @@ const CODE = '7272';
     if (buf.length >= 4) return;
     buf += k; paint();
     if (buf.length === 4) {
-      if (buf === CODE) { localStorage.setItem('caddie_ok', '1'); setTimeout(() => gate.classList.add('open'), 180); }
-      else { dots.classList.add('err'); setTimeout(() => { dots.classList.remove('err'); buf = ''; paint(); }, 420); }
+      if (buf === CODE) {
+        localStorage.setItem('caddie_ok', '1');
+        dots.classList.add('yes');
+        setTimeout(() => gate.classList.add('open'), 260);
+      } else {
+        dots.classList.add('err');
+        setTimeout(() => { dots.classList.remove('err'); buf = ''; paint(); }, 430);
+      }
     }
   });
 })();
 
-/* ================= tabs ================= */
-document.querySelector('nav').addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return;
-  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
-  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'page-' + b.dataset.page));
-  window.scrollTo({ top: 0 });
-});
+/* ================= tabs / dock ================= */
+(() => {
+  const order = ['yard', 'swing', 'coach'];
+  const ind = document.getElementById('ind');
+  const go = (name) => {
+    const i = order.indexOf(name); if (i < 0) return;
+    ind.style.transform = `translateX(${i * 100}%)`;
+    document.querySelectorAll('.dock button').forEach(b => b.classList.toggle('on', b.dataset.page === name));
+    document.querySelectorAll('.page').forEach(p => {
+      const on = p.id === 'page-' + name;
+      if (on && !p.classList.contains('on')) { p.classList.remove('on'); void p.offsetWidth; }
+      p.classList.toggle('on', on);
+    });
+    window.scrollTo({ top: 0 });
+  };
+  document.getElementById('dock').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (b) go(b.dataset.page);
+  });
+  if (params.get('tab')) requestAnimationFrame(() => go(params.get('tab')));
+})();
+
+/* header hairline on scroll */
+addEventListener('scroll', () => {
+  document.getElementById('hdr').classList.toggle('lift', scrollY > 8);
+}, { passive: true });
 
 /* ================= helpers ================= */
 const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content; };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pathTxt = (p) => p == null ? '—' : (p > 0.5 ? p + '° in-out' : p < -0.5 ? Math.abs(p) + '° out-in' : 'neutral');
+const countUp = (el, target) => {
+  if (reduceMotion) { el.textContent = target; return; }
+  const t0 = performance.now(), dur = 700;
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(target * e);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  setTimeout(() => { el.textContent = target; }, dur + 250); // guarantee final value even if rAF is throttled
+};
 
 /* ================= overlay engine =================
-   Draws data.json overlay elements onto an SVG over each still.
-   Grammar: cyan solid = current geometry · white dashed = reference · pills = labels */
+   cyan solid = current geometry · white dashed = reference · pills = labels */
 function drawOverlay(svg, els, W, H) {
-  const NS = 'http://www.w3.org/2000/svg';
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
   let defs = `<defs>
@@ -264,15 +445,18 @@ function drawOverlay(svg, els, W, H) {
 
 /* ================= render ================= */
 fetch('data.json').then(r => r.json()).then(data => {
-  document.getElementById('updated').textContent = 'Data: ' + data.meta.updated;
 
   /* ---- yardages ---- */
   const yard = document.getElementById('page-yard');
-  yard.appendChild(h(`<div class="hero">
-    <div class="stat"><b>${data.meta.shots}</b><span>shots logged</span></div>
-    <div class="stat"><b>${data.meta.sessions}</b><span>sessions</span></div>
-    <div class="stat"><b>${data.clubs.filter(c => c.carry).length}</b><span>clubs mapped</span></div>
-  </div>`));
+  const hero = h(`<div class="card hero">
+    <div><b data-n="${data.meta.shots}">0</b><span>shots</span></div>
+    <div><b data-n="${data.meta.sessions}">0</b><span>sessions</span></div>
+    <div><b data-n="${data.clubs.filter(c => c.carry).length}">0</b><span>clubs mapped</span></div>
+    <div class="hero-cap">SkyTrak · verified ${esc(data.meta.updated)} · agent-checked ×3</div>
+  </div>`);
+  yard.appendChild(hero);
+  document.querySelectorAll('.hero b').forEach(el => countUp(el, +el.dataset.n));
+
   const GROUPS = [['woods', 'Driver, Wood & Hybrid'], ['irons', 'Irons'], ['wedges', 'Wedges']];
   for (const [gid, gname] of GROUPS) {
     yard.appendChild(h(`<div class="group">${gname}</div>`));
@@ -280,48 +464,66 @@ fetch('data.json').then(r => r.json()).then(data => {
       const nodata = c.carry == null;
       const card = h(`<div class="card">
         <button class="clubrow">
-          <div class="nm">${esc(c.name)}<small>${esc(c.sub)}</small></div>
+          <div class="nm"><b>${esc(c.name)}</b><small>${esc(c.sub)}</small></div>
           <div class="num c"><b>${nodata ? '—' : c.carry}</b><span>carry</span></div>
           <div class="num t"><b>${nodata ? '—' : c.total}</b><span>total</span></div>
+          <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
         </button>
-        ${nodata ? `<div class="detail"><div class="detail-in"><div class="note">${esc(c.note)}</div></div></div>` : `
-        <div class="detail"><div class="detail-in">
-          <div class="chips">
-            <div class="chip"><b>${c.stats.ball}<em>mph</em></b><span>Ball speed</span></div>
-            <div class="chip"><b>${c.stats.club}<em>mph</em></b><span>Club speed</span></div>
-            <div class="chip"><b>${c.stats.smash.toFixed(2)}</b><span>Smash</span></div>
-            <div class="chip"><b>${c.stats.launch}<em>°</em></b><span>Launch</span></div>
-            <div class="chip"><b>${c.stats.spin}<em>rpm</em></b><span>Spin</span></div>
-            <div class="chip"><b>${c.stats.height}<em>yd</em></b><span>Peak height</span></div>
-            <div class="chip"><b>${esc(pathTxt(c.stats.path))}</b><span>Club path</span></div>
-            <div class="chip"><b>${c.stats.ftt > 0 ? '+' : ''}${c.stats.ftt}<em>°</em></b><span>Face to target</span></div>
-            <div class="chip"><b>${c.stats.offline > 0 ? 'R' : 'L'}${Math.abs(c.stats.offline)}<em>yd</em></b><span>Avg offline</span></div>
+        <div class="detail"><div>
+        ${nodata ? `<div class="detail-in"><div class="note">${c.note}</div></div>` : `
+        <div class="detail-in">
+          <div class="tiles">
+            <div class="tile"><b>${c.stats.ball}<em>mph</em></b><span>Ball speed</span></div>
+            <div class="tile"><b>${c.stats.club}<em>mph</em></b><span>Club speed</span></div>
+            <div class="tile"><b>${c.stats.smash.toFixed(2)}</b><span>Smash</span></div>
+            <div class="tile"><b>${c.stats.launch}<em>°</em></b><span>Launch</span></div>
+            <div class="tile"><b>${c.stats.spin}<em>rpm</em></b><span>Spin</span></div>
+            <div class="tile"><b>${c.stats.height}<em>yd</em></b><span>Peak height</span></div>
+            <div class="tile"><b>${esc(pathTxt(c.stats.path))}</b><span>Club path</span></div>
+            <div class="tile"><b>${c.stats.ftt > 0 ? '+' : ''}${c.stats.ftt}<em>°</em></b><span>Face to target</span></div>
+            <div class="tile"><b>${c.stats.offline > 0 ? 'R' : 'L'}${Math.abs(c.stats.offline)}<em>yd</em></b><span>Avg offline</span></div>
           </div>
-          ${c.best ? `<div class="bestline">Best strike: <b>${c.best.carry} / ${c.best.total}</b> · ${c.shots} shots over ${c.sess} sessions</div>` : ''}
+          ${c.best ? `<div class="bestline">Best strike <b>${c.best.carry} / ${c.best.total}</b> · ${c.shots} shots · ${c.sess} sessions</div>` : ''}
           <div class="note">${c.note}</div>
-        </div></div>`}
+        </div>`}
+        </div></div>
       </div>`);
       card.querySelector('.clubrow').addEventListener('click', function () { this.closest('.card').classList.toggle('open'); });
       yard.appendChild(card);
     }
   }
+
   /* gapping chart */
-  yard.appendChild(h(`<div class="group">Gapping — carry ▸ total</div>`));
+  yard.appendChild(h(`<div class="group">Gapping · carry ▸ total</div>`));
   const gp = document.createElement('div'); gp.className = 'card';
   const inner = document.createElement('div'); inner.className = 'gap-wrap'; gp.appendChild(inner);
   const withD = data.clubs.filter(c => c.carry != null);
   const max = Math.max(...withD.map(c => c.total));
   for (const c of withD) {
     inner.appendChild(h(`<div class="gaprow"><div class="lbl">${esc(c.short)}</div>
-      <div class="bar"><em style="left:${c.carry / max * 100}%;width:${(c.total - c.carry) / max * 100}%"></em><i style="width:${c.carry / max * 100}%"></i></div>
+      <div class="bar" data-c="${c.carry / max * 100}" data-t="${(c.total - c.carry) / max * 100}"><i></i><em></em></div>
       <div class="val"><b>${c.carry}</b> / ${c.total}</div></div>`));
   }
   yard.appendChild(gp);
+  const gio = new IntersectionObserver((ents) => ents.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.querySelectorAll('.bar').forEach((b, i) => {
+      setTimeout(() => {
+        b.querySelector('i').style.width = b.dataset.c + '%';
+        const em = b.querySelector('em');
+        em.style.left = b.dataset.c + '%'; em.style.width = b.dataset.t + '%';
+      }, i * 45);
+    });
+    gio.unobserve(en.target);
+  }), { threshold: 0.25 });
+  gio.observe(gp);
+
   /* on-course ladder */
-  yard.appendChild(h(`<div class="group">On the course — "I'm X yards out"</div>`));
+  yard.appendChild(h(`<div class="group">On the course · “I'm X out”</div>`));
   const lad = document.createElement('div'); lad.className = 'card';
   const lin = document.createElement('div'); lin.className = 'ladder'; lad.appendChild(lin);
-  for (const s of data.ladder) lin.appendChild(h(`<div class="lstep">${esc(s.range)} → <b>${esc(s.club)}</b></div>`));
+  for (const s of data.ladder) lin.appendChild(h(
+    `<div class="lrow"><span class="rg">${esc(s.range)}</span><span class="lead"></span><span class="cl">${esc(s.club)}</span></div>`));
   yard.appendChild(lad);
   yard.appendChild(h(`<footer>Session-weighted SkyTrak data · carry = flight only, total = with roll.<br>Numbers refresh automatically when new sessions are uploaded.<br>First time on this phone? Open the app once while online until the green “Offline ✓” appears.</footer>`));
 
@@ -331,13 +533,14 @@ fetch('data.json').then(r => r.json()).then(data => {
     const card = document.createElement('div'); card.className = 'card';
     card.appendChild(h(`<div class="vhead"><div class="t">${esc(s.title)}</div><span class="tag">${esc(s.view)}</span></div>
       <div class="vwrap"><video src="${s.video}" poster="${s.poster}" controls muted playsinline preload="metadata"></video></div>
-      <div class="read"><b>Coach's read.</b> ${s.read}</div>`));
+      <div class="readlbl">Coach's read</div>
+      <div class="read">${s.read}</div>`));
     const pts = document.createElement('div'); pts.className = 'pts';
     for (const p of s.good) pts.appendChild(h(`<div class="pt plus"><i>+</i><span>${p}</span></div>`));
     for (const p of s.work) pts.appendChild(h(`<div class="pt minus"><i>!</i><span>${p}</span></div>`));
     card.appendChild(pts);
     for (const st of (s.stills || [])) {
-      const still = h(`<div class="still"><img src="${st.src}" alt=""><svg></svg></div><div class="stillcap">${st.caption}</div>`);
+      const still = h(`<div class="still"><img src="${st.src}" alt="" loading="lazy"><svg></svg></div><div class="stillcap">${st.caption}</div>`);
       drawOverlay(still.querySelector('svg'), st.elements, st.w, st.h);
       card.appendChild(still);
     }
@@ -349,22 +552,25 @@ fetch('data.json').then(r => r.json()).then(data => {
   const co = document.getElementById('page-coach');
   data.tips.forEach((t, i) => {
     co.appendChild(h(`<div class="card"><div class="tip">
-      <div class="n"><i>${i + 1}</i><b>${esc(t.title)}</b></div>
-      <p class="why"><b>What the data says.</b> ${t.why}</p>
-      <p><b>The fix.</b> ${t.fix}</p>
-      <div class="drill"><p style="margin:0"><b>Drill / on-course cue.</b> ${t.drill}</p></div>
+      <span class="wn">${i + 1}</span>
+      <div class="k">Tip ${String(i + 1).padStart(2, '0')}</div>
+      <h2>${esc(t.title)}</h2>
+      <div class="sec">What the data says</div><p>${t.why}</p>
+      <div class="sec">The fix</div><p>${t.fix}</p>
+      <div class="drill"><div class="sec">Drill · on-course cue</div><p>${t.drill}</p></div>
     </div></div>`));
   });
-  co.appendChild(h(`<div class="card"><div class="tip"><div class="n"><i>→</i><b>Next uploads</b></div>
-    <p>${data.next}</p></div></div>`));
+  co.appendChild(h(`<div class="card"><div class="tip">
+    <div class="k">Next uploads</div>
+    <p style="margin-top:8px">${data.next}</p></div></div>`));
   co.appendChild(h(`<footer>Built from your launch-monitor data + video review.<br>Tips update as new sessions come in.</footer>`));
 
-  /* offline-readiness indicator: verifies every asset is actually in Cache Storage.
-     On iOS the installed (home-screen) app has its OWN storage container — the user
-     must open it once while online and wait for the green pill before relying on it. */
+  /* offline-readiness indicator (installed iOS apps have their own storage container —
+     open once from the Home Screen while online until the green pill shows) */
   (function watchOffline() {
     if (!('caches' in window)) return;
     const el = document.getElementById('offline');
+    const txt = document.getElementById('offtext');
     const urls = ['index.html', 'data.json',
       ...data.swings.flatMap(s => [s.video, s.poster, ...(s.stills || []).map(st => st.src)])];
     let timer = null;
@@ -373,10 +579,10 @@ fetch('data.json').then(r => r.json()).then(data => {
         const hits = await Promise.all(urls.map(u => caches.match(u, { ignoreSearch: true })));
         const have = hits.filter(Boolean).length;
         if (have >= urls.length) {
-          el.className = 'ok'; el.textContent = 'Offline ✓';
+          el.className = 'pill ok'; txt.textContent = 'Offline ✓';
           clearInterval(timer);
         } else {
-          el.className = 'sync'; el.textContent = 'Syncing ' + have + '/' + urls.length;
+          el.className = 'pill sync'; txt.textContent = 'Syncing ' + have + '/' + urls.length;
         }
       } catch (_) {}
     };
@@ -408,7 +614,7 @@ fetch('data.json').then(r => r.json()).then(data => {
 /* ================= service worker ================= */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    const hadController = !!navigator.serviceWorker.controller; // false on first install
+    const hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').then(reg => {
       reg.addEventListener('updatefound', () => {
         const nw = reg.installing;

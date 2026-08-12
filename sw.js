@@ -1,12 +1,14 @@
 /* Caddie service worker — cache-first app shell, network-first data, iOS video range support.
    RULE: bump VERSION on ANY change to site content or files under assets/ — it is the only
    cache invalidator. Videos & stills to precache are derived from data.json (swings[]). */
-const VERSION = 'caddie-v1';
+const VERSION = 'caddie-v2';
 const CRITICAL = ['./', './index.html', './data.json', './manifest.json'];
-const ICONS = [
+const STATIC = [
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/icons/apple-touch-icon.png',
+  './assets/fonts/fraunces.woff2',
+  './assets/fonts/fraunces-italic.woff2',
 ];
 
 async function bestEffortCache(cache, urls) {
@@ -23,7 +25,7 @@ self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(VERSION);
     await cache.addAll(CRITICAL); // must succeed or install retries next visit
-    await bestEffortCache(cache, ICONS);
+    await bestEffortCache(cache, STATIC);
     // media + stills are listed in data.json → new content only needs data.json + VERSION bump
     try {
       const data = await (await fetch('./data.json', { cache: 'no-cache' })).json();
