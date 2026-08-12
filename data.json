@@ -8,13 +8,17 @@
     {
       "id": "driver", "name": "Driver", "short": "DR", "sub": "Kirkland · 11 shots", "group": "woods",
       "carry": 216, "total": 244, "best": { "carry": 228, "total": 266 }, "shots": 11, "sess": 3,
-      "stats": { "ball": 142, "club": 100, "smash": 1.43, "launch": 12, "spin": 2114, "height": 18, "path": -3.8, "ftt": -0.8, "offline": 7 },
+      "stats": { "ball": 142, "club": 100, "smash": 1.43, "launch": 12, "spin": 2114, "height": 18, "descent": 27, "path": -3.8, "ftt": -0.8, "offline": 7 },
+      "days": [ { "d": "Sat 28", "path": -4.2, "ftt": -0.4 }, { "d": "Sun 29", "path": 0, "ftt": -5 } ],
+      "miss": "88 × 105",
       "note": "Strong engine — smash 1.43 is genuinely good and your best ball went <b>266</b>. But dispersion runs 95–115yd wide and the path swings up to 5° out-to-in when you overswing. The risk club: save it for wide holes."
     },
     {
       "id": "3w", "name": "3 Wood", "short": "3W", "sub": "Cobra · 14 shots", "group": "woods",
       "carry": 205, "total": 224, "best": { "carry": 225, "total": 238 }, "shots": 14, "sess": 4,
-      "stats": { "ball": 135, "club": 99, "smash": 1.36, "launch": 12, "spin": 3598, "height": 22, "path": -3, "ftt": -3.1, "offline": -5 },
+      "stats": { "ball": 135, "club": 99, "smash": 1.36, "launch": 12, "spin": 3598, "height": 22, "descent": 34, "path": -3, "ftt": -3.1, "offline": -5 },
+      "days": [ { "d": "Sat 28", "path": -3.7, "ftt": -1.7 }, { "d": "Sun 29", "path": -1.8, "ftt": -5.6 } ],
+      "miss": "44 × 46",
       "note": "Only ~11yd shorter than driver with roughly <b>half the miss</b>. Your smart tee club. Face and path both sit slightly left (−3°) — the group misses left, so favour the right half of the fairway."
     },
     {
@@ -25,61 +29,81 @@
     {
       "id": "4i", "name": "4 iron", "short": "4i", "sub": "Kirkland · 10 shots", "group": "irons",
       "carry": 176, "total": 199, "best": { "carry": 192, "total": 218 }, "shots": 10, "sess": 2,
-      "stats": { "ball": 123, "club": 91, "smash": 1.35, "launch": 12, "spin": 3131, "height": 14, "path": 2, "ftt": 0.5, "offline": -9 },
+      "stats": { "ball": 123, "club": 91, "smash": 1.35, "launch": 12, "spin": 3131, "height": 14, "descent": 27, "path": 2, "ftt": 0.5, "offline": -9 },
+      "days": [ { "d": "Sat 28", "path": -2, "ftt": -1 }, { "d": "Sun 29", "path": 6, "ftt": 2 } ],
+      "miss": "55 × 57",
       "note": "Carries <b>5yd less than your 5-iron</b> — a strike issue, not speed (low 12° launch, low peak height). But it's straighter than the 5i, so until the 4H beds in this is your control club off tees, not for long carries."
     },
     {
       "id": "5i", "name": "5 iron", "short": "5i", "sub": "Kirkland · 9 shots", "group": "irons",
       "carry": 181, "total": 205, "best": { "carry": 200, "total": 217 }, "shots": 9, "sess": 2,
-      "stats": { "ball": 122, "club": 90, "smash": 1.37, "launch": 14, "spin": 2535, "height": 17, "path": -4.8, "ftt": -4.7, "offline": -20 },
+      "stats": { "ball": 122, "club": 90, "smash": 1.37, "launch": 14, "spin": 2535, "height": 17, "descent": 29, "path": -4.8, "ftt": -4.7, "offline": -20 },
+      "days": [ { "d": "Sat 28", "path": -7, "ftt": -6 }, { "d": "Sun 29", "path": 3, "ftt": 0 } ],
+      "miss": "73 × 84",
       "note": "Your longest iron (best strike <b>200/217</b>) but also the wildest: path and face both ~5° left, average finish <b>20yd left</b> of target. Big carry with a guardrail — aim at the right half and let it work back."
     },
     {
       "id": "6i", "name": "6 iron", "short": "6i", "sub": "Kirkland · 9 shots", "group": "irons",
       "carry": 170, "total": 186, "best": { "carry": 178, "total": 187 }, "shots": 9, "sess": 2,
-      "stats": { "ball": 113, "club": 86, "smash": 1.33, "launch": 17, "spin": 3471, "height": 20, "path": -0.8, "ftt": -0.2, "offline": -3 },
+      "stats": { "ball": 113, "club": 86, "smash": 1.33, "launch": 17, "spin": 3471, "height": 20, "descent": 36, "path": -0.8, "ftt": -0.2, "offline": -3 },
+      "days": [ { "d": "Sat 28", "path": -3, "ftt": -2 }, { "d": "Sun 29", "path": 7, "ftt": 6 } ],
+      "miss": "45 × 52",
       "note": "Near-neutral path and face — quietly one of your straightest clubs. Only a <b>6yd gap</b> to the 7-iron though: treat the 6i as your \"strong 175\" and the 7i as your \"smooth 165\"."
     },
     {
       "id": "7i", "name": "7 iron", "short": "7i", "sub": "Kirkland · 12 shots", "group": "irons",
       "carry": 164, "total": 178, "best": { "carry": 181, "total": 191 }, "shots": 12, "sess": 2,
-      "stats": { "ball": 110, "club": 87, "smash": 1.27, "launch": 20, "spin": 3710, "height": 24, "path": 1.3, "ftt": 1.8, "offline": 6 },
+      "stats": { "ball": 110, "club": 87, "smash": 1.27, "launch": 20, "spin": 3710, "height": 24, "descent": 40, "path": 1.3, "ftt": 1.8, "offline": 6 },
+      "days": [ { "d": "Sat 28", "path": 1, "ftt": 2 }, { "d": "Sun 29", "path": 3, "ftt": 1 } ],
+      "miss": "79 × 93",
       "note": "Your most-hit iron and the most neutral pattern in the bag (path +1°, face +2°). <b>When in doubt, this is the swing to copy.</b> Smash 1.27 has room — the hands-ahead work in Coach tip 3 turns this into 170+."
     },
     {
       "id": "8i", "name": "8 iron", "short": "8i", "sub": "Kirkland · 11 shots", "group": "irons",
       "carry": 144, "total": 156, "best": { "carry": 163, "total": 174 }, "shots": 11, "sess": 2,
-      "stats": { "ball": 102, "club": 80, "smash": 1.27, "launch": 21, "spin": 4073, "height": 21, "path": 0.5, "ftt": -3.9, "offline": -19 },
+      "stats": { "ball": 102, "club": 80, "smash": 1.27, "launch": 21, "spin": 4073, "height": 21, "descent": 40, "path": 0.5, "ftt": -3.9, "offline": -19 },
+      "days": [ { "d": "Sat 28", "path": -2, "ftt": -5 }, { "d": "Sun 29", "path": 7, "ftt": -1 } ],
+      "miss": "35 × 38",
       "note": "The one iron with a real <b>left bias</b>: face 4° closed at impact, average finish 19yd left. Aim the right edge of the green until the face quiets down. Note the 24yd gap down to the 9-iron — know it."
     },
     {
       "id": "9i", "name": "9 iron", "short": "9i", "sub": "Kirkland · 10 shots", "group": "irons",
       "carry": 120, "total": 130, "best": { "carry": 130, "total": 134 }, "shots": 10, "sess": 2,
-      "stats": { "ball": 91, "club": 75, "smash": 1.21, "launch": 23, "spin": 4524, "height": 19, "path": 0.4, "ftt": -1.9, "offline": -7 },
+      "stats": { "ball": 91, "club": 75, "smash": 1.21, "launch": 23, "spin": 4524, "height": 19, "descent": 40, "path": 0.4, "ftt": -1.9, "offline": -7 },
+      "days": [ { "d": "Sat 28", "path": -2, "ftt": -4 }, { "d": "Sun 29", "path": 6, "ftt": 3 } ],
+      "miss": "25 × 22",
       "note": "Consistent scoring club — dispersion ~25yd across both sessions, one of your tightest full-swing patterns. Green-light club from 115–130."
     },
     {
       "id": "pw", "name": "PW", "short": "PW", "sub": "Kirkland · 5 shots", "group": "wedges",
       "carry": 108, "total": 111, "best": { "carry": 118, "total": 120 }, "shots": 5, "sess": 2,
-      "stats": { "ball": 86, "club": 74, "smash": 1.16, "launch": 25, "spin": 7032, "height": 20, "path": -0.4, "ftt": -2.8, "offline": -8 },
+      "stats": { "ball": 86, "club": 74, "smash": 1.16, "launch": 25, "spin": 7032, "height": 20, "descent": 47, "path": -0.4, "ftt": -2.8, "offline": -8 },
+      "days": [ { "d": "Sat 28", "path": -4, "ftt": -2 }, { "d": "Sun 29", "path": 5, "ftt": -4 } ],
+      "miss": "26 × 27",
       "note": "Day-2 jumped to 117 carry — the strike is coming good. Healthy 12yd gap up to the 9-iron and 15yd down to the 52°."
     },
     {
       "id": "52", "name": "52°", "short": "52", "sub": "Gap wedge · 6 shots", "group": "wedges",
       "carry": 93, "total": 95, "best": { "carry": 109, "total": 110 }, "shots": 6, "sess": 2,
-      "stats": { "ball": 77, "club": 73, "smash": 1.06, "launch": 31, "spin": 7457, "height": 21, "path": -0.7, "ftt": -2, "offline": -5 },
+      "stats": { "ball": 77, "club": 73, "smash": 1.06, "launch": 31, "spin": 7457, "height": 21, "descent": 49, "path": -0.7, "ftt": -2, "offline": -5 },
+      "days": [ { "d": "Sat 28", "path": -2, "ftt": -2 }, { "d": "Sun 29", "path": 2, "ftt": -2 } ],
+      "miss": "16 × 14",
       "note": "15yd gap up to the PW, 11yd down to the 56° — tidy. 16×14yd dispersion is reliable. Stock number is 93; the 109 best was a flyer, don't plan on it."
     },
     {
       "id": "56", "name": "56°", "short": "56", "sub": "Sand wedge · 6 shots", "group": "wedges",
       "carry": 82, "total": 82, "best": { "carry": 93, "total": 92 }, "shots": 6, "sess": 2,
-      "stats": { "ball": 71, "club": 71, "smash": 1.01, "launch": 34, "spin": 6921, "height": 20, "path": -2, "ftt": -1.7, "offline": -3 },
+      "stats": { "ball": 71, "club": 71, "smash": 1.01, "launch": 34, "spin": 6921, "height": 20, "descent": 50, "path": -2, "ftt": -1.7, "offline": -3 },
+      "days": [ { "d": "Sat 28", "path": -5, "ftt": -3 }, { "d": "Sun 29", "path": 4, "ftt": 1 } ],
+      "miss": "9 × 7",
       "note": "Your <b>tightest club in the bag</b>: 8.6 × 7.1yd dispersion. From 75–85 yards this is money — build par saves around it and take it over the 60° whenever there's room to land."
     },
     {
       "id": "60", "name": "60°", "short": "60", "sub": "Lob wedge · 9 shots", "group": "wedges",
       "carry": 69, "total": 70, "best": { "carry": 81, "total": 81 }, "shots": 9, "sess": 2,
-      "stats": { "ball": 64, "club": 67, "smash": 0.96, "launch": 34, "spin": 7942, "height": 16, "path": -1.4, "ftt": 6, "offline": 6 },
+      "stats": { "ball": 64, "club": 67, "smash": 0.96, "launch": 34, "spin": 7942, "height": 16, "descent": 49, "path": -1.4, "ftt": 6, "offline": 6 },
+      "days": [ { "d": "Sat 28", "path": -5, "ftt": 6 }, { "d": "Sun 29", "path": 3, "ftt": 6 } ],
+      "miss": "39 × 46",
       "note": "Face hangs 6° open at impact (it's a lob wedge — some is by design) but dispersion runs 38–51yd, wide for this loft. Short-sided flops only; otherwise the 56° is the better tool."
     }
   ],
@@ -97,6 +121,13 @@
     { "range": "205–225", "club": "3W" },
     { "range": "Tee · wide holes", "club": "Driver" }
   ],
+  "datanotes": {
+    "path": "Saturday every club cut across the ball (out-to-in); Sunday everything swung out the other side. Both are playable patterns — the scoring cost is owning neither. The <b>7-iron</b> is the only club that held its pattern both days: that's the template swing.",
+    "face": "Inside ±2° the face is effectively square — ignore those. The <b>8-iron (−4°)</b> is the honest left-miss in the bag. The 60° sits 6° open by design: that's loft doing its job, not a fault.",
+    "speed": "Smash factor = ball speed ÷ club speed — free distance from strike quality alone. Driver at <b>1.43</b> is genuinely strong. The scoring irons around 1.2 are where the hands-ahead work (Coach tip 3) pays: every +0.05 of smash is roughly 4–6 extra yards from the same swing.",
+    "flight": "Descent angle is stopping power — 45°+ lands steep and stays. Your wedges all stop; the <b>4-iron comes in at 27°</b> and runs forever, so use it for chasing shots, never for carrying trouble to a tight flag.",
+    "miss": "Width × depth of your shot cloud, averaged across sessions. The <b>56° (9 × 7) is a dartboard</b>; the driver (88 × 105) is a postcode. Pick tee clubs by how much postcode the hole can afford."
+  },
   "swings": [
     {
       "id": "v4", "title": "Driver — full swing", "view": "face-on",

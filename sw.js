@@ -1,7 +1,7 @@
 /* Caddie service worker — cache-first app shell, network-first data, iOS video range support.
    RULE: bump VERSION on ANY change to site content or files under assets/ — it is the only
    cache invalidator. Videos & stills to precache are derived from data.json (swings[]). */
-const VERSION = 'caddie-v2';
+const VERSION = 'caddie-v3';
 const CRITICAL = ['./', './index.html', './data.json', './manifest.json'];
 const STATIC = [
   './assets/icons/icon-192.png',
